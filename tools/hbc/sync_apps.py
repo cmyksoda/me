@@ -4,7 +4,8 @@
 Usage: tools/hbc/sync_apps.py [--dry-run] [--repo OWNER/NAME ...] [--commit-message FILE]
 (set GITHUB_TOKEN to lift GitHub's anonymous rate limit)
 
-Apps are OWNER's repos tagged TOPIC, EXTRA_REPOS and any --repo. Release zips are untrusted:
+Apps are OWNER's repos tagged TOPIC, EXTRA_REPOS and any --repo. A release apps.json already lists
+is not downloaded again. Release zips are untrusted:
 each is downloaded into its own empty folder and only meta.xml and icon.png are read, in memory.
 The page shows longDescriptionDraft over longDescription and the script never edits a draft, so
 a hand-edited longDescription (one that differs from the meta.xml of the release apps.json lists)
@@ -125,12 +126,17 @@ def is_hbc_icon(png):
     return png is not None and png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (128, 48)
 
 
-def read_app(full_name):
+def read_app(full_name, entries):
     """Returns (entry from the release, icon bytes or None), or None when the repo is skipped."""
     asset = latest_zip_asset(full_name)
     if asset is None:
         return None
     url = asset["browser_download_url"]
+    repo = full_name.split("/", 1)[1]
+    listed = entries.get(repo)
+    # Every download adds to the release's public download count, so a listed release is not fetched again.
+    if listed and listed.get("download") == url and (ICONS / f"{repo}.png").exists() == bool(listed.get("icon")):
+        return listed, None
     try:
         release_zip = read_release_zip(url)
         meta = parse_meta(release_zip[1]) if release_zip else None
@@ -215,7 +221,7 @@ def main():
     full_names = list(dict.fromkeys([*tagged_repos(), *EXTRA_REPOS, *args.repo]))
     synced, changed, icon_writes = set(), [], {}
     for full_name in full_names:
-        if (app := read_app(full_name)) is None:
+        if (app := read_app(full_name, entries)) is None:
             continue
         fresh, icon = app
         repo = fresh["repo"]
