@@ -221,7 +221,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Made for Max and Ultra subscribers to get the most out of monthly credits while working ' +
       'the way they normally do. Includes a live credits counter and a collection of themes, ' +
       'including a Windows 95 inspired one.',
-    platforms: ['Desktop', 'Android'],
+    platforms: ['Linux', 'macOS', 'Windows', 'Android'],
     lang: 'Python',
     version: 'v1.1.0',
     status: '',
@@ -270,7 +270,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Brings the original Animal Crossing desktop clock (rediscovered by @MrTalida) to Linux ' +
       'as a KDE Plasma widget. Includes a replica of its network test page, 24-hour time, an ' +
       'option to disable the blinking colon, and extra settings.',
-    platforms: ['Linux', 'Desktop'],
+    platforms: ['Linux'],
     lang: 'QML',
     version: 'v1.0.1',
     status: '',
