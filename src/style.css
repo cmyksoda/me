@@ -228,19 +228,15 @@ img {
 }
 
 .avatar-wrap {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  padding: 2px;
-  background: var(--well);
-  border: 1px solid var(--line-strong);
+  width: 48px;
+  height: 48px;
   flex: none;
 }
 
 .avatar-wrap img {
   width: 100%;
   height: 100%;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   object-fit: cover;
 }
 
@@ -813,6 +809,17 @@ img {
   flex: none;
 }
 
+/* The TV's mass sits above its thin stand, so it reads higher than the HBC frame beside it */
+.rail-rooms-list .fa-tv {
+  transform: translateY(1.5px);
+}
+
+.rail-extra a .room-svg {
+  width: 1.25em;
+  height: 1em;
+  margin-inline: calc((16px - 1.25em) / 2);
+}
+
 .rail-extra a:hover {
   color: var(--ink);
   border-color: var(--c-line);
@@ -1087,6 +1094,7 @@ img {
   font-weight: 700;
   color: var(--ink);
   overflow-wrap: break-word;
+  margin-block: auto;
 }
 
 .idx-row[data-selected='true'] .row-name {
@@ -1544,10 +1552,16 @@ button:active {
   transform: translateY(1px);
 }
 
+/* Pinned in the corner so it shares the first line with the title instead of taking its own */
 .dialog-top {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 4px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+}
+
+.insp-dialog .insp-head:not(.is-wide) {
+  padding-right: 64px;
 }
 
 .dialog-close {
@@ -1618,17 +1632,36 @@ button:active {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--social-rows, 3), 1fr);
+  grid-auto-flow: column;
+  grid-auto-rows: 1fr;
   gap: var(--s2);
 }
 
+.socials {
+  container: socials / inline-size;
+}
+
+/* Three across only when each card has room for a full address (about 200px) */
+@container socials (width >= 40rem) {
+  .links-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+}
+
+.links-grid li {
+  display: flex;
+}
+
 .social-card {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-  min-height: 58px;
-  padding: 10px var(--s3);
+  gap: 2px;
+  padding: 8px var(--s3);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1678,8 +1711,35 @@ button:active {
 .links-grid .l-val {
   font-family: var(--font-mono);
   font-size: 0.8rem;
+  line-height: 1.3;
   color: var(--ink);
   overflow-wrap: anywhere;
+  margin-block: auto;
+}
+
+.links-grid .l-full {
+  display: none;
+}
+
+/* Keeps blog.cmyksoda.cc on one line on the narrowest phones */
+@container socials (width < 20rem) {
+  .social-card {
+    padding-inline: 8px;
+  }
+
+  .links-grid .l-val {
+    font-size: 0.75rem;
+  }
+}
+
+@container socials (width >= 40rem) {
+  .links-grid .l-full {
+    display: block;
+  }
+
+  .links-grid .l-handle {
+    display: none;
+  }
 }
 
 .copy-line {

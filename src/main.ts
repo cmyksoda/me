@@ -11,14 +11,16 @@ import {
 
 const THEME_KEY = 'cmyksoda-theme';
 
+// Drawn on the fa-tv proportions (5:4, frame stroke 1/8 of the height) so it matches the Wii Menu icon
 const HBC_ICON_SVG =
-  '<svg class="room-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">' +
-  '<circle cx="4.8" cy="6.8" r="1.65" fill="currentColor" opacity="0.9"/>' +
-  '<circle cx="10.2" cy="4.4" r="1.25" fill="currentColor" opacity="0.72"/>' +
-  '<circle cx="15.0" cy="6.5" r="1.95" fill="currentColor"/>' +
-  '<path d="M1.2 12.0 C4.8 8.6, 8.2 15.2, 12.6 12.6 C15.2 11.0, 17.2 10.6, 18.8 11.8 ' +
-  'V16.4 C18.8 17.4, 18.0 18.2, 17.0 18.2 H3.0 C2.0 18.2, 1.2 17.4, 1.2 16.4 Z" ' +
-  'fill="currentColor"/>' +
+  '<svg class="room-svg" viewBox="0 0 20 16" fill="none" aria-hidden="true">' +
+  '<clipPath id="hbcScreen"><rect x="1" y="1" width="18" height="14" rx="3"/></clipPath>' +
+  '<path d="M0 10.4C3.6 8.4 6.6 12.6 10.6 10.6C13.4 9.2 16 9.6 20 10.4V16H0Z" ' +
+  'fill="currentColor" clip-path="url(#hbcScreen)"/>' +
+  '<rect x="1" y="1" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/>' +
+  '<circle cx="6" cy="6" r="1.3" fill="currentColor"/>' +
+  '<circle cx="9.8" cy="4.6" r="1" fill="currentColor"/>' +
+  '<circle cx="13.8" cy="5.8" r="1.6" fill="currentColor"/>' +
   '</svg>';
 
 function escHtml(value: string): string {
@@ -112,6 +114,11 @@ function renderInspector(item: ProjectEntry): string {
         'target="_blank" rel="noopener noreferrer">' +
         '<i class="fa-brands fa-github" aria-hidden="true"></i>View source on GitHub</a>',
     );
+  } else if (!item.repo) {
+    actions.push(
+      `<a class="btn-accent" href="${escHtml(item.url)}">` +
+        '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Open the page</a>',
+    );
   } else {
     actions.push(
       `<a class="btn-accent" href="${escHtml(item.url)}" ` +
@@ -187,7 +194,9 @@ function buildRow(item: ProjectEntry, selected: boolean): HTMLLIElement {
   else if (item.lang) metaParts.push(item.lang);
 
   const quickHref = item.releaseUrl || item.url;
-  const quickLabel = item.releaseUrl ? 'Release' : 'GitHub';
+  const quickLabel = item.releaseUrl ? 'Release' : item.repo ? 'GitHub' : 'Page';
+  const quickIcon = item.repo ? 'fa-brands fa-github' : 'fa-solid fa-arrow-right';
+  const quickAttrs = isExternalUrl(quickHref) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
   li.innerHTML =
     `<button type="button" class="row-select" data-select="${escHtml(item.id)}">` +
@@ -203,8 +212,8 @@ function buildRow(item: ProjectEntry, selected: boolean): HTMLLIElement {
     `<span class="row-meta">${escHtml(metaParts.join(' / '))}</span>` +
     '</button>' +
     '<span class="row-action">' +
-    `<a class="row-ext" href="${escHtml(quickHref)}" target="_blank" rel="noopener noreferrer">` +
-    `<i class="fa-brands fa-github" aria-hidden="true"></i>${quickLabel}</a>` +
+    `<a class="row-ext" href="${escHtml(quickHref)}"${quickAttrs}>` +
+    `<i class="${quickIcon}" aria-hidden="true"></i>${quickLabel}</a>` +
     '</span>';
 
   return li;
@@ -281,12 +290,16 @@ function init(): void {
     return `<a href="${escHtml(room.url)}">${iconHtml}<span>${escHtml(room.label)}</span></a>`;
   }).join('');
 
+  socialsGrid.style.setProperty('--social-rows', String(Math.ceil(SOCIALS.length / 2)));
   socialsGrid.innerHTML = SOCIALS.map(
     (social) =>
       `<li><a class="social-card plate-${social.plate}" href="${escHtml(social.url)}" ` +
       'target="_blank" rel="noopener noreferrer">' +
       `<span class="l-role"><i class="${social.icon}" aria-hidden="true"></i>${escHtml(social.role)}</span>` +
-      `<span class="l-val">${escHtml(social.value)}</span>` +
+      (social.handle
+        ? `<span class="l-val l-full">${escHtml(social.value)}</span>` +
+          `<span class="l-val l-handle">${escHtml(social.handle)}</span>`
+        : `<span class="l-val">${escHtml(social.value)}</span>`) +
       '</a></li>',
   ).join('');
 

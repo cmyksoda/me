@@ -41,6 +41,7 @@ export interface RoomLink {
 export interface SocialLink {
   role: string;
   value: string;
+  handle?: string;
   url: string;
   icon: string;
   plate: Plate;
@@ -115,13 +116,6 @@ export const WII_ROOMS: RoomLink[] = [
     url: './wii-homebrew/',
     iconKind: 'hbc',
   },
-
-  {
-    label: 'Colorful Wii Menu Themes',
-    url: './wii-themes/',
-    iconKind: 'fa',
-    faIcon: 'fa-solid fa-palette',
-  },
 ];
 
 export const SOCIALS: SocialLink[] = [
@@ -136,6 +130,7 @@ export const SOCIALS: SocialLink[] = [
   {
     role: 'GitHub',
     value: 'github.com/cmyksoda',
+    handle: 'cmyksoda',
     url: 'https://github.com/cmyksoda',
     icon: 'fa-brands fa-github',
     plate: 'y',
@@ -144,6 +139,7 @@ export const SOCIALS: SocialLink[] = [
   {
     role: 'Bandcamp',
     value: 'serifmusic.bandcamp.com',
+    handle: 'serifmusic',
     url: 'https://serifmusic.bandcamp.com/',
     icon: 'fa-brands fa-bandcamp',
     plate: 'c',
@@ -152,6 +148,7 @@ export const SOCIALS: SocialLink[] = [
   {
     role: 'Twitter',
     value: 'x.com/cmyksoda',
+    handle: '@cmyksoda',
     url: 'https://x.com/cmyksoda',
     icon: 'fa-brands fa-twitter',
     plate: 'c',
@@ -160,6 +157,7 @@ export const SOCIALS: SocialLink[] = [
   {
     role: 'YouTube',
     value: 'youtube.com/@cmyksoda',
+    handle: '@cmyksoda',
     url: 'https://www.youtube.com/@cmyksoda',
     icon: 'fa-brands fa-youtube',
     plate: 'm',
@@ -168,6 +166,7 @@ export const SOCIALS: SocialLink[] = [
   {
     role: 'Ko-fi',
     value: 'ko-fi.com/cmyksoda',
+    handle: 'cmyksoda',
     url: 'https://ko-fi.com/cmyksoda',
     icon: 'fa-solid fa-mug-hot',
     plate: 'y',
@@ -634,6 +633,29 @@ export const PROJECTS: ProjectEntry[] = [
     releaseUrl: 'https://github.com/cmyksoda/WiiEAS/releases/latest/',
     img: './projects/hbc-WiiEAS.png',
     imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'wii-themes',
+    title: 'Colorful Wii Menu Themes',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-11-06T08:09:43Z',
+    summary: 'The normal Wii Menu, with its accent color changed.',
+    detail:
+      'Inspired by wilsoff\'s 2011 Piink theme, my favorite Wii Menu theme, which I\'ve updated ' +
+      'for every region and expanded to include ten more colors and a rainbow.',
+    platforms: ['Wii'],
+    lang: '',
+    version: '',
+    status: '',
+    repo: '',
+    url: './wii-themes/',
+    releaseUrl: '',
+    img: './projects/wii-themes.webp',
+    imgMode: 'channel',
     author: 'cmyksoda',
   },
 
