@@ -348,6 +348,11 @@ img {
   color: var(--c);
 }
 
+/* The droplet's weight sits low in its glyph box, so it reads high beside the other icons */
+.site-btn .fa-droplet {
+  transform: translateY(0.5px);
+}
+
 .site-btn.plate-m i {
   color: var(--m);
 }

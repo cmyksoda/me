@@ -79,7 +79,7 @@ export interface ProjectEntry {
 
 export const WEBSITES: WebsiteLink[] = [
   {
-    name: 'Sump.Stream',
+    name: 'Sump Stream',
     url: 'https://sump.stream/',
     desc: '24/7 synchronous broadcast of every sump on YouTube',
     plate: 'c',
