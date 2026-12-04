@@ -378,7 +378,7 @@ export const PROJECTS: ProjectEntry[] = [
 
   {
     id: 'wiiradio-bridge',
-    title: 'wiiradio-stream-bridge',
+    title: 'WiiRadio Stream Bridge',
     group: 'apps',
     groupLabel: 'Apps & tools',
     featured: false,
