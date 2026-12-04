@@ -514,6 +514,7 @@ img {
 
 .input-field:focus,
 .select-field:focus {
+  outline: none;
   border-color: var(--m);
 }
 
