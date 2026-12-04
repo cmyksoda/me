@@ -265,11 +265,14 @@ export const PROJECTS: ProjectEntry[] = [
     groupLabel: 'Apps & tools',
     featured: false,
     updated: '2026-09-07T19:52:27Z',
-    summary: 'Port of the rediscovered Animal Crossing desktop clock to KDE Plasma on Linux.',
+    summary: "Nintendo's 2005 Animal Crossing desktop clock, ported to KDE Plasma on Linux.",
     detail:
-      'Brings the original Animal Crossing desktop clock (rediscovered by @MrTalida) to Linux ' +
-      'as a KDE Plasma widget. Includes a replica of its network test page, 24-hour time, an ' +
-      'option to disable the blinking colon, and extra settings.',
+      'The clock first shipped in Japan in 2002, on the bonus CD-ROM of a Doubutsu no Mori+ ' +
+      'guidebook. In summer 2005, Nintendo of America gave an English version for Windows away ' +
+      'as a thank-you for taking a ten-minute connection test for the Nintendo Wi-Fi Connection ' +
+      'before the service launched. This port keeps its artwork, flip animations, and hourly ' +
+      'town tune, and adds a replica of the Network Evaluation test, 24-hour time, quiet hours, ' +
+      'and a still colon option.',
     platforms: ['Linux'],
     lang: 'QML',
     version: 'v1.0.1',
@@ -433,8 +436,8 @@ export const PROJECTS: ProjectEntry[] = [
     summary: 'Wii and Wii U port of VBoy Color, bringing full color to Virtual Boy games.',
     detail:
       "Port of VBoy Color using Tantric's GX frontend, tuned for steady performance across " +
-      'official games with multiple color palettes and support for Wii Remote, Nunchuk, ' +
-      'Classic, GameCube, Pro Controller, and GamePad.',
+      'official games with multiple color palettes and support for Wii Remote with ' +
+      'Nunchuk, Classic, GameCube, Pro Controller, and GamePad.',
     platforms: ['Wii', 'Wii U'],
     lang: 'C++',
     version: 'v2.0.2',
@@ -457,8 +460,12 @@ export const PROJECTS: ProjectEntry[] = [
     updated: '2026-08-06T16:38:32Z',
     summary: 'Wii port of Vecx, a Vectrex vector console emulator.',
     detail:
-      'Originally ported by Aruskano and maintained by me to bring the look and feel of the ' +
-      'Vectrex to the Wii.',
+      "Runs Valavan Manohararajah's Vecx emulator on the Wii, with nearly the entire Vectrex " +
+      'library built in, plus two prototypes, and several mods and demos from the Vectrex ' +
+      'homebrew community. The official games, prototypes, and mods of official games all have ' +
+      'their screen overlays included, and sound support has been added, after more than a ' +
+      'decade without it. Originally ported by Aruskano many years ago before being archived. ' +
+      'I now maintain the project.',
     platforms: ['Wii'],
     lang: 'C',
     version: 'v0.8',
@@ -761,7 +768,7 @@ export const PROJECTS: ProjectEntry[] = [
     summary:
       'Port of the lightweight NetSurf web browser with HTTPS to the Wii (collab with quatric).',
     detail:
-      'Collaboration with quatric porting NetSurf 3.12 with HTTPS via curl and mbedTLS, ' +
+      'Collaboration with quatric, porting NetSurf 3.12 with HTTPS via curl and mbedTLS, ' +
       'usable with Wii Remote, Classic, GameCube, Pro Controller, or USB keyboard and mouse.',
     platforms: ['Wii'],
     lang: 'C',
@@ -935,7 +942,7 @@ export const PROJECTS: ProjectEntry[] = [
     updated: '2026-12-03T03:10:23Z',
     summary: 'Native Cafe OS port of GodModeWii for the Wii U (collab with quatric).',
     detail:
-      'Collaboration with quatric bringing the GodMode9-style text-mode file manager natively ' +
+      'Collaboration with quatric, bringing the GodMode9-style text-mode file manager natively ' +
       'to Cafe OS on the Wii U.',
     platforms: ['Wii U'],
     lang: 'C',
@@ -1031,7 +1038,7 @@ export const PROJECTS: ProjectEntry[] = [
       "edition matches Nintendo's English releases, with the scripts and graphics from " +
       'EarthBound Beginnings and EarthBound. The MOTHER edition uses Tomato\'s translation and ' +
       'MaternalBound Redux, with uncensored sprites. Both editions fix game and translation bugs ' +
-      "and restore MOTHER 2's sound, with stereo mixing, a higher sample rate and the SNES " +
+      "and restore MOTHER 2's sound, with stereo mixing, a higher sample rate, and the SNES " +
       'instruments the GBA cut.',
     platforms: ['GBA'],
     lang: 'C',

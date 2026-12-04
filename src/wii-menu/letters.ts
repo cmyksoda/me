@@ -29,7 +29,7 @@ export const letters: Letter[] = [
     position: [-170, 95],
     body: [
       'Welcome to my Wii Menu! Every channel here is a forwarder I made: a Wii Menu channel that opens a homebrew '
-        + 'app from your SD card or USB drive, with its own icon, banner and sound, which you can fully preview '
+        + 'app from your SD card or USB drive, with its own icon, banner, and sound, which you can fully preview '
         + 'in your browser.',
       'All of my forwarder channels are listed here:\ngithub.com/cmyksoda/Wii-Forwarders',
       'Have fun!\ncmyksoda / Jaxi',
@@ -58,7 +58,7 @@ export const letters: Letter[] = [
       'The SD Card Menu contains three channels that aren\'t forwarders. They\'re mods of Nintendo\'s own channels, '
         + 'made for USA Wii consoles.',
       'Super Mario Bros. 25th Anniversary, which shows a 25 on its ? blocks, came pre-installed on the anniversary '
-        + 'Wii consoles in Japan, Hong Kong, Taiwan and Australia. North America never got it, so this version '
+        + 'Wii consoles in Japan, Hong Kong, Taiwan, and Australia. North America never got it, so this version '
         + 'combines the English banner from the Australian release with the 60 Hz ROM from the Japanese release.',
       'The Internet Channel runs the Wii port of NetSurf that quatric and I made together, packed entirely '
         + 'inside the channel. It\'s for the Wii only, not the Wii U\'s vWii. Installing it replaces your '
