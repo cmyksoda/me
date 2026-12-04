@@ -191,7 +191,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'apps',
     groupLabel: 'Apps & tools',
     featured: true,
-    updated: '2026-11-13T17:52:05Z',
+    updated: '2026-11-13T17:52:09Z',
     summary: 'Android app for game shelves, backlogs, play logs, and shiny hunts.',
     detail:
       'Organize your now-playing into shelves, keep a backlog, and track your play history with ' +
@@ -215,7 +215,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'apps',
     groupLabel: 'Apps & tools',
     featured: true,
-    updated: '2026-11-21T23:58:16Z',
+    updated: '2026-11-22T00:00:17Z',
     summary: 'Desktop and mobile app for running Claude Code on API credits with a live counter.',
     detail:
       'Made for Max and Ultra subscribers to get the most out of monthly credits while working ' +
@@ -239,7 +239,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'apps',
     groupLabel: 'Apps & tools',
     featured: true,
-    updated: '2026-11-11T21:24:52Z',
+    updated: '2026-11-11T20:53:49Z',
     summary:
       'Android dream journal you speak into as you wake, synced over Tailscale for your agent.',
     detail:
@@ -264,7 +264,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'apps',
     groupLabel: 'Apps & tools',
     featured: false,
-    updated: '2026-10-21T20:43:41Z',
+    updated: '2026-09-07T19:52:27Z',
     summary: 'Port of the rediscovered Animal Crossing desktop clock to KDE Plasma on Linux.',
     detail:
       'Brings the original Animal Crossing desktop clock (rediscovered by @MrTalida) to Linux ' +
@@ -288,7 +288,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'apps',
     groupLabel: 'Apps & tools',
     featured: true,
-    updated: '2026-11-26T20:01:34Z',
+    updated: '2026-11-26T20:01:58Z',
     summary: 'Self-hosted LAN YouTube companion server for WiiMC-SS.',
     detail:
       'Inspired by RiiTube, this LAN companion lets you search YouTube, prepare a complete ' +
@@ -382,7 +382,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'apps',
     groupLabel: 'Apps & tools',
     featured: false,
-    updated: '2026-10-29T04:07:42Z',
+    updated: '2026-10-02T19:44:38Z',
     summary: 'Lightweight bridge for listening to modern internet radio streams on the Wii.',
     detail:
       'Translates modern HTTPS and codec streams into WiiRadio-friendly audio streams on your ' +
@@ -405,7 +405,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: true,
-    updated: '2026-11-28T16:50:56Z',
+    updated: '2026-11-28T16:51:00Z',
     summary: 'AM2R 1.5.5 (Another Metroid 2 Remake) for the Wii, running on Butterscotch.',
     detail:
       'Runs AM2R 1.5.5 Community Update on the Wii using Butterscotch, an open-source ' +
@@ -429,7 +429,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: true,
-    updated: '2026-11-15T18:13:28Z',
+    updated: '2026-11-13T23:54:23Z',
     summary: 'Wii and Wii U port of VBoy Color, bringing full color to Virtual Boy games.',
     detail:
       "Port of VBoy Color using Tantric's GX frontend, tuned for steady performance across " +
@@ -454,7 +454,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: false,
-    updated: '2026-10-03T19:45:13Z',
+    updated: '2026-08-06T16:38:32Z',
     summary: 'Wii port of Vecx, a Vectrex vector console emulator.',
     detail:
       'Originally ported by Aruskano and maintained by me to bring the look and feel of the ' +
@@ -503,7 +503,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: false,
-    updated: '2026-11-05T06:56:11Z',
+    updated: '2026-11-05T06:50:34Z',
     summary: 'Wii homebrew demo displaying every Mii stored on your console in 3D.',
     detail: '',
     platforms: ['Wii'],
@@ -524,7 +524,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: false,
-    updated: '2026-11-03T00:38:32Z',
+    updated: '2026-11-03T00:38:34Z',
     summary: 'Native Wii port of Bird & Beans / Pyoro (DSiWare).',
     detail:
       'Includes both games, original gameplay code, music, sound effects, a new title screen ' +
@@ -548,7 +548,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: false,
-    updated: '2026-11-03T00:38:36Z',
+    updated: '2026-11-03T00:38:38Z',
     summary: 'Native Wii port of Paper Airplane Chase / Paper Plane (DSiWare).',
     detail:
       'Includes Endless, all eight Time Attack courses, and local two-player Race with ' +
@@ -571,7 +571,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: false,
-    updated: '2026-11-12T00:28:58Z',
+    updated: '2026-11-12T00:29:01Z',
     summary: 'Generative tracker music and ASCII light shows on the Nintendo Wii.',
     detail:
       'Press Start to compose a fresh seed-based tracker voyage with an all-text visual show ' +
@@ -594,7 +594,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: false,
-    updated: '2026-11-12T22:46:51Z',
+    updated: '2026-10-21T20:21:44Z',
     summary: 'USB webcam photo and video recorder with audio for the Wii.',
     detail:
       'Live preview, 3/5/10 second countdown timers, and AVI video recording with sound on ' +
@@ -665,7 +665,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: false,
-    updated: '2026-11-04T09:09:58Z',
+    updated: '2026-11-04T09:10:09Z',
     summary: 'Homebrew Channel app that generates invisible Wii Menu forwarder WADs.',
     detail:
       'Pick any installed homebrew app to build a WAD channel that looks identical to an ' +
@@ -734,7 +734,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: true,
-    updated: '2026-12-03T20:38:53Z',
+    updated: '2026-12-03T03:42:15Z',
     summary: 'Text-mode GodMode9-style file manager for the Wii (collab with quatric).',
     detail:
       'Collaboration with quatric. Browse SD, USB, NAND, SEEPROM, disc drives, and console ' +
@@ -757,7 +757,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: false,
-    updated: '2026-11-29T21:42:51Z',
+    updated: '2026-10-18T17:10:52Z',
     summary:
       'Port of the lightweight NetSurf web browser with HTTPS to the Wii (collab with quatric).',
     detail:
@@ -805,7 +805,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'forwarders',
     groupLabel: 'Wii Forwarders',
     featured: false,
-    updated: '2026-11-04T11:27:59Z',
+    updated: '2026-11-04T10:22:17Z',
     summary: 'Custom Wii Menu forwarder channel WAD for GodModeWii (GMWA).',
     detail: '',
     platforms: ['Wii'],
@@ -826,7 +826,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'forwarders',
     groupLabel: 'Wii Forwarders',
     featured: false,
-    updated: '2026-11-04T10:28:37Z',
+    updated: '2026-10-29T17:28:53Z',
     summary: 'Custom Wii Menu forwarder channel WAD for VBoy Color GX (VBCG).',
     detail: '',
     platforms: ['Wii'],
@@ -868,7 +868,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'forwarders',
     groupLabel: 'Wii Forwarders',
     featured: false,
-    updated: '2026-10-29T05:56:13Z',
+    updated: '2026-10-29T05:56:14Z',
     summary: 'Custom Wii Menu forwarder channel WAD for Z-GX (ZGXA).',
     detail: '',
     platforms: ['Wii'],
@@ -889,7 +889,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'forwarders',
     groupLabel: 'Wii Forwarders',
     featured: false,
-    updated: '2026-11-04T10:28:55Z',
+    updated: '2026-08-12T07:59:44Z',
     summary:
       'Wii Menu forwarder channel for LSD Dream Emulator using WiiStation autoboot (LSDE).',
     detail: '',
@@ -911,7 +911,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'forwarders',
     groupLabel: 'Wii Forwarders',
     featured: false,
-    updated: '2026-10-29T04:07:40Z',
+    updated: '2026-10-08T14:25:19Z',
     summary: 'An upside-down Homebrew Channel forwarder for the Wii Menu (UHBC).',
     detail: '',
     platforms: ['Wii'],
@@ -932,7 +932,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'other-homebrew',
     groupLabel: 'Other console homebrew',
     featured: false,
-    updated: '2026-12-03T20:38:55Z',
+    updated: '2026-12-03T03:10:23Z',
     summary: 'Native Cafe OS port of GodModeWii for the Wii U (collab with quatric).',
     detail:
       'Collaboration with quatric bringing the GodMode9-style text-mode file manager natively ' +
@@ -955,7 +955,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'other-homebrew',
     groupLabel: 'Other console homebrew',
     featured: false,
-    updated: '2026-10-19T20:50:41Z',
+    updated: '2026-10-19T20:50:49Z',
     summary: 'Archived native port experiment of Super Mario Galaxy to the New 3DS via Petari.',
     detail:
       'Unfinished native port experiment of Super Mario Galaxy to the New 3DS built on the ' +
@@ -1076,7 +1076,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'misc',
     groupLabel: 'Misc.',
     featured: false,
-    updated: '2026-10-21T20:43:42Z',
+    updated: '2026-07-02T00:12:34Z',
     summary:
       'Tiny C utility that catches *fetch typos and displays a Steam Locomotive in the terminal.',
     detail: '',
