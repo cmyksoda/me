@@ -1,167 +1,480 @@
-import { projects, rooms, type Project, type Room } from './projects';
+import {
+  GROUPS,
+  PROJECTS,
+  SOCIALS,
+  WEBSITES,
+  WII_ROOMS,
+  type GroupId,
+  type ImgMode,
+  type ProjectEntry,
+} from './projects';
 
-const artwork: Record<Project['art'], string> = {
-  flower: '<path class="art-shadow" d="M50 22c-11-22-34-8-23 10-25-3-29 24-5 27-17 19 4 36 20 17 3 25 29 22 27-2 19 17 36-4 17-20 25-3 22-29-2-27 7-21-18-30-25-8-2-3-5-3-9 3Z"/><path class="art-main" d="M46 18c-11-22-34-8-23 10-25-3-29 24-5 27-17 19 4 36 20 17 3 25 29 22 27-2 19 17 36-4 17-20 25-3 22-29-2-27 7-21-18-30-25-8-2-3-5-3-9 3Z"/><circle class="art-white" cx="48" cy="46" r="15"/><path class="art-line" d="M42 47q6 7 12 0"/><circle class="art-ink" cx="42" cy="41" r="1.6"/><circle class="art-ink" cx="54" cy="41" r="1.6"/>',
-  orbit: '<circle class="art-shadow" cx="54" cy="48" r="27"/><circle class="art-main" cx="49" cy="44" r="27"/><ellipse class="art-line" cx="49" cy="44" rx="47" ry="14" transform="rotate(-30 49 44)"/><path class="art-highlight" d="M39 28q-12 5-10 17"/><path class="art-main" d="m85 4 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle class="art-secondary" cx="12" cy="70" r="4"/>',
-  window: '<rect class="art-shadow" x="15" y="18" width="76" height="61" rx="10"/><rect class="art-white art-outline" x="9" y="12" width="76" height="61" rx="10"/><path class="art-main" d="M19 12h56a10 10 0 0 1 10 10v8H9v-8a10 10 0 0 1 10-10Z"/><path class="art-line" d="M10 30h74m-48 12-9 9 9 9m23-18 9 9-9 9m-10-21-5 27"/><circle class="art-white" cx="19" cy="21" r="2"/><circle class="art-white" cx="27" cy="21" r="2"/><circle class="art-white" cx="35" cy="21" r="2"/>',
-  heart: '<path class="art-shadow" d="M17 24h14V10h21v14h14V10h21v14h14v28H87v14H73v14H59v14H45V80H31V66H17Z" transform="translate(-5 1) scale(.92)"/><path class="art-main" d="M17 24h14V10h21v14h14V10h21v14h14v28H87v14H73v14H59v14H45V80H31V66H17Z" transform="translate(-11 -5) scale(.92)"/><path class="art-highlight" d="M19 30v16m0-16h11"/>',
-  disc: '<circle class="art-shadow" cx="54" cy="48" r="36"/><circle class="art-main" cx="48" cy="42" r="36"/><circle class="art-ring" cx="48" cy="42" r="27"/><circle class="art-ring" cx="48" cy="42" r="21"/><circle class="art-white" cx="48" cy="42" r="12"/><circle class="art-main" cx="48" cy="42" r="4"/><path class="art-highlight" d="m25 17 10 12m-6-15 9 13m19 28 11 13"/><path class="art-secondary" d="m85 63 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>',
-  sparkles: '<path class="art-shadow" d="m49 9 12 28 28 12-28 12-12 28-12-28L9 49l28-12Z"/><path class="art-main" d="m44 4 12 28 28 12-28 12-12 28-12-28L4 44l28-12Z"/><path class="art-secondary" d="m82 2 5 11 11 5-11 5-5 11-5-11-11-5 11-5Z"/><path class="art-secondary" d="m16 68 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path class="art-highlight" d="m44 24-6 15-15 5"/>',
-};
+const THEME_KEY = 'cmyksoda-theme';
 
-function externalLink(url: string, label: string) {
-  const link = document.createElement('a');
-  link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = label;
-  const hint = document.createElement('span');
-  hint.className = 'sr-only';
-  hint.textContent = ' (opens in a new tab)';
-  link.append(hint);
-  return link;
+const HBC_ICON_SVG =
+  '<svg class="room-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">' +
+  '<circle cx="4.8" cy="6.8" r="1.65" fill="currentColor" opacity="0.9"/>' +
+  '<circle cx="10.2" cy="4.4" r="1.25" fill="currentColor" opacity="0.72"/>' +
+  '<circle cx="15.0" cy="6.5" r="1.95" fill="currentColor"/>' +
+  '<path d="M1.2 12.0 C4.8 8.6, 8.2 15.2, 12.6 12.6 C15.2 11.0, 17.2 10.6, 18.8 11.8 ' +
+  'V16.4 C18.8 17.4, 18.0 18.2, 17.0 18.2 H3.0 C2.0 18.2, 1.2 17.4, 1.2 16.4 Z" ' +
+  'fill="currentColor"/>' +
+  '</svg>';
+
+function escHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-function appendDescription(paragraph: HTMLParagraphElement, text: string) {
-  const inline = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*([^*]+)\*/g;
-  let cursor = 0;
-  for (const match of text.matchAll(inline)) {
-    paragraph.append(text.slice(cursor, match.index));
-    if (match[1]) {
-      paragraph.append(externalLink(match[2], match[1]));
-    } else {
-      const emphasis = document.createElement('em');
-      emphasis.textContent = match[3];
-      paragraph.append(emphasis);
-    }
-    cursor = match.index + match[0].length;
+function isWideMode(mode: ImgMode): boolean {
+  return (
+    mode === 'banner' ||
+    mode === 'cutout' ||
+    mode === 'channel' ||
+    mode === 'screen' ||
+    mode === 'wide' ||
+    mode === 'wide-dark'
+  );
+}
+
+function isExternalUrl(url: string): boolean {
+  return url.startsWith('http://') || url.startsWith('https://');
+}
+
+function renderThumb(item: ProjectEntry, prefix: 'idx' | 'insp', lazy: boolean): string {
+  const mode = item.imgMode;
+
+  if (item.emoji) {
+    return `<span class="${prefix}-thumb mode-emoji" aria-hidden="true">${item.emoji}</span>`;
   }
-  paragraph.append(text.slice(cursor));
+
+  if (item.faIcon) {
+    return (
+      `<span class="${prefix}-thumb mode-fa" aria-hidden="true">` +
+      `<i class="${escHtml(item.faIcon)}"></i>` +
+      '</span>'
+    );
+  }
+
+  const loadingAttr = lazy ? ' loading="lazy"' : '';
+  const imgSrc = escHtml(item.img ?? '');
+
+  if (item.imgDark) {
+    const darkSrc = escHtml(item.imgDark);
+    return (
+      `<span class="${prefix}-thumb mode-${mode}">` +
+      `<img class="light-only" src="${imgSrc}" alt=""${loadingAttr}>` +
+      `<img class="dark-only" src="${darkSrc}" alt=""${loadingAttr}>` +
+      '</span>'
+    );
+  }
+
+  return (
+    `<span class="${prefix}-thumb mode-${mode}">` +
+    `<img src="${imgSrc}" alt=""${loadingAttr}>` +
+    '</span>'
+  );
 }
 
-function createProjectCard(project: Project) {
-  const card = document.createElement('article');
-  card.className = `project-card color-${project.color}`;
+function renderInspector(item: ProjectEntry): string {
+  const statusClass = item.status === 'Collab' ? 'status-collab' : 'status-wip';
+  const statusPill = item.status
+    ? `<span class="status-pill ${statusClass}">${escHtml(item.status)}</span>`
+    : '';
 
-  const cover = document.createElement('div');
-  cover.className = 'project-cover';
-  const illustration = () => {
-    cover.classList.remove('has-image');
-    cover.innerHTML = `<svg class="project-art" viewBox="0 0 104 96" fill="none">${artwork[project.art]}</svg>`;
-    cover.setAttribute('aria-hidden', 'true');
-  };
-  if (project.image) {
-    if (project.imageWidth) cover.style.setProperty('--image-width', `${project.imageWidth}px`);
-    const coverImage = (path: string) => {
-      const img = document.createElement('img');
-      img.src = `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
-      img.alt = project.imageAlt;
-      if (project.roundedImage) img.classList.add('rounded-image');
-      if (project.imageScale) img.style.setProperty('--image-scale', String(project.imageScale));
-      if (project.imageOffset) {
-        img.style.setProperty('--image-offset-x', `${project.imageOffset[0]}px`);
-        img.style.setProperty('--image-offset-y', `${project.imageOffset[1]}px`);
-      }
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.addEventListener('load', () => {
-        if (img.naturalWidth / img.naturalHeight >= 2) img.classList.add('wide-image');
-      }, { once: true });
-      img.addEventListener('error', illustration, { once: true });
-      return img;
-    };
-    cover.classList.add('has-image');
-    const img = coverImage(project.image);
-    cover.append(img);
-    if (project.imageDark) {
-      img.classList.add('light-only');
-      const dark = coverImage(project.imageDark);
-      dark.classList.add('dark-only');
-      cover.append(dark);
-    }
-  } else if (project.emoji) {
-    cover.classList.add('has-emoji');
-    cover.textContent = project.emoji;
-    cover.setAttribute('aria-hidden', 'true');
+  const metaRows: [string, string][] = [['Platforms', item.platforms.join(', ')]];
+  if (item.lang) metaRows.push(['Language', item.lang]);
+  if (item.version) metaRows.push(['Latest', item.version]);
+  if (item.updated) metaRows.push(['Updated', item.updated.slice(0, 10)]);
+  if (item.author && item.author !== 'cmyksoda') metaRows.push(['Authors', item.author]);
+  if (item.repo) metaRows.push(['Repository', item.repo]);
+
+  const dl = metaRows
+    .map(
+      ([label, val]) =>
+        `<div class="insp-dl-row"><dt>${escHtml(label)}</dt><dd>${escHtml(val)}</dd></div>`,
+    )
+    .join('');
+
+  const actions: string[] = [];
+
+  if (item.releaseUrl) {
+    actions.push(
+      `<a class="btn-accent" href="${escHtml(item.releaseUrl)}" ` +
+        'target="_blank" rel="noopener noreferrer">' +
+        '<i class="fa-solid fa-download" aria-hidden="true"></i>Latest release</a>',
+    );
+    actions.push(
+      `<a class="btn-outline" href="${escHtml(item.url)}" ` +
+        'target="_blank" rel="noopener noreferrer">' +
+        '<i class="fa-brands fa-github" aria-hidden="true"></i>View source on GitHub</a>',
+    );
   } else {
-    illustration();
+    actions.push(
+      `<a class="btn-accent" href="${escHtml(item.url)}" ` +
+        'target="_blank" rel="noopener noreferrer">' +
+        '<i class="fa-brands fa-github" aria-hidden="true"></i>View on GitHub</a>',
+    );
   }
 
-  const content = document.createElement('div');
-  content.className = 'project-content';
-  const title = document.createElement('h3');
-  title.textContent = project.title;
-  const heading = project.url ? externalLink(project.url, '') : document.createElement('div');
-  heading.className = `project-heading${project.url ? ' project-link' : ''}`;
-  if (project.url) heading.setAttribute('aria-label', `${project.title} (opens in a new tab)`);
-  heading.append(cover, title);
-  const description = document.createElement('p');
-  appendDescription(description, project.description);
-  content.append(description);
-  card.append(heading, content);
-  return card;
-}
-
-function createRoomCard(room: Room) {
-  const card = document.createElement('article');
-  card.className = `project-card room-card color-${room.color}`;
-  const link = document.createElement('a');
-  link.className = 'project-heading project-link';
-  link.href = `${import.meta.env.BASE_URL}${room.url}`;
-  const shot = document.createElement('img');
-  shot.className = 'room-shot';
-  shot.src = `${import.meta.env.BASE_URL}${room.image}`;
-  shot.alt = room.imageAlt;
-  shot.width = 960;
-  shot.height = 540;
-  shot.decoding = 'async';
-  const title = document.createElement('h3');
-  title.textContent = room.title;
-  link.append(shot, title);
-  card.append(link);
-  return card;
-}
-
-const grid = document.querySelector<HTMLDivElement>('#project-grid')!;
-grid.append(...rooms.map(createRoomCard), ...projects.map(createProjectCard));
-
-// Keep the border and raised-edge masks aligned to one gradient across the grid.
-function syncCardPattern() {
-  grid.style.setProperty('--pattern-width', `${grid.clientWidth + 32}px`);
-  grid.style.setProperty('--pattern-height', `${grid.clientHeight + 32}px`);
-  for (const card of grid.querySelectorAll<HTMLElement>('.project-card')) {
-    card.style.setProperty('--pattern-x', `${-card.offsetLeft - 16}px`);
-    card.style.setProperty('--pattern-y', `${-card.offsetTop - 16}px`);
+  for (const [label, href] of item.extraLinks ?? []) {
+    const extAttrs = isExternalUrl(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+    actions.push(
+      `<a class="btn-outline" href="${escHtml(href)}"${extAttrs}>` +
+        `<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>` +
+        `${escHtml(label)}</a>`,
+    );
   }
+
+  const headClass = isWideMode(item.imgMode) ? 'insp-head is-wide' : 'insp-head';
+  const detailMarkup = item.detail
+    ? `<p class="insp-detail">${escHtml(item.detail)}</p>`
+    : '';
+
+  return (
+    '<div class="insp-intro">' +
+    `<div class="${headClass}">` +
+    renderThumb(item, 'insp', false) +
+    '<div class="insp-title-row">' +
+    `<h2 class="insp-title">${escHtml(item.title)}</h2>` +
+    `<span class="insp-badges"><span class="insp-cat">${escHtml(item.groupLabel)}</span>${statusPill}</span>` +
+    '</div>' +
+    '</div>' +
+    `<p class="insp-copy">${escHtml(item.summary)}</p>` +
+    detailMarkup +
+    '</div>' +
+    `<dl class="insp-dl">${dl}</dl>` +
+    `<div class="insp-actions">${actions.join('')}</div>`
+  );
 }
 
-const patternObserver = new ResizeObserver(syncCardPattern);
-patternObserver.observe(grid);
-for (const card of grid.children) patternObserver.observe(card);
-syncCardPattern();
+function buildRow(item: ProjectEntry, selected: boolean): HTMLLIElement {
+  const li = document.createElement('li');
+  li.className = 'idx-row';
+  li.dataset.id = item.id;
+  li.dataset.group = item.group;
+  li.dataset.featured = String(item.featured);
+  li.dataset.updated = item.updated;
+  li.dataset.plats = item.platforms.map((pl) => pl.toLowerCase()).join('|');
+  li.dataset.title = item.title.toLowerCase();
+  li.dataset.search = [
+    item.title,
+    item.summary,
+    item.detail,
+    item.groupLabel,
+    ...item.platforms,
+    item.lang,
+    item.repo,
+    item.author,
+    item.status,
+  ]
+    .join(' ')
+    .toLowerCase();
 
-const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
-const media = window.matchMedia('(prefers-color-scheme: dark)');
-let hasSavedTheme = false;
-try {
-  hasSavedTheme = ['light', 'dark'].includes(localStorage.getItem('cmyksoda-theme') ?? '');
-} catch {}
+  if (selected) li.dataset.selected = 'true';
+  if (!item.featured) li.hidden = true;
 
-function applyTheme(theme: 'light' | 'dark') {
-  document.documentElement.dataset.theme = theme;
-  toggle.setAttribute('aria-label', `switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
-  toggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content =
-    theme === 'dark' ? '#14151b' : '#ffffff';
+  const statusClass = item.status === 'Collab' ? 'status-collab' : 'status-wip';
+  const statusPill = item.status
+    ? `<span class="status-pill ${statusClass}">${escHtml(item.status)}</span>`
+    : '';
+
+  const metaParts = [item.platforms.join(', ')];
+  if (item.version) metaParts.push(item.version);
+  else if (item.lang) metaParts.push(item.lang);
+
+  const quickHref = item.releaseUrl || item.url;
+  const quickLabel = item.releaseUrl ? 'Release' : 'GitHub';
+
+  li.innerHTML =
+    `<button type="button" class="row-select" data-select="${escHtml(item.id)}">` +
+    renderThumb(item, 'idx', true) +
+    '<span class="row-main">' +
+    '<span class="row-topline">' +
+    `<span class="row-name">${escHtml(item.title)}</span>` +
+    `<span class="row-group-tag">${escHtml(item.groupLabel)}</span>` +
+    statusPill +
+    '</span>' +
+    `<span class="row-desc">${escHtml(item.summary)}</span>` +
+    '</span>' +
+    `<span class="row-meta">${escHtml(metaParts.join(' / '))}</span>` +
+    '</button>' +
+    '<span class="row-action">' +
+    `<a class="row-ext" href="${escHtml(quickHref)}" target="_blank" rel="noopener noreferrer">` +
+    `<i class="fa-brands fa-github" aria-hidden="true"></i>${quickLabel}</a>` +
+    '</span>';
+
+  return li;
 }
 
-applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-toggle.addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  applyTheme(theme);
-  hasSavedTheme = true;
-  try { localStorage.setItem('cmyksoda-theme', theme); } catch {}
-});
-media.addEventListener('change', ({ matches }) => {
-  if (!hasSavedTheme) applyTheme(matches ? 'dark' : 'light');
-});
+function init(): void {
+  const root = document.documentElement;
+  const sitesNav = document.getElementById('sitesNav')!;
+  const railList = document.getElementById('railList')!;
+  const railRooms = document.getElementById('railRooms')!;
+  const socialsGrid = document.getElementById('socialsGrid')!;
+  const themeBtn = document.getElementById('themeToggle') as HTMLButtonElement;
+  const themeLabel = document.getElementById('themeLabel')!;
+  const themeIcon = document.getElementById('themeIcon')!;
+  const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+  const searchEl = document.getElementById('searchInput') as HTMLInputElement;
+  const clearEl = document.getElementById('clearSearch') as HTMLButtonElement;
+  const platEl = document.getElementById('platSelect') as HTMLSelectElement;
+  const matchCount = document.getElementById('matchCount')!;
+  const listEl = document.getElementById('index-list')!;
+  const emptyBox = document.getElementById('emptyBox')!;
+  const resetAll = document.getElementById('resetAll') as HTMLButtonElement;
+  const sortBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-sort]')];
+  const inspPane = document.getElementById('inspector')!;
+  const dlg = document.getElementById('inspDialog') as HTMLDialogElement;
+  const dlgBody = document.getElementById('dialogBody')!;
+  const dlgClose = document.getElementById('dialogClose') as HTMLButtonElement;
+  const wideQuery = window.matchMedia('(width >= 76rem)');
+
+  const itemsSorted = [...PROJECTS].sort((a, b) =>
+    a.title.toLowerCase().localeCompare(b.title.toLowerCase()),
+  );
+  const byId = new Map(itemsSorted.map((item) => [item.id, item]));
+  const featuredItems = itemsSorted.filter((item) => item.featured);
+  const initialId = featuredItems[0]?.id ?? itemsSorted[0].id;
+
+  const groupCounts: Record<string, number> = {
+    featured: featuredItems.length,
+    all: itemsSorted.length,
+  };
+  for (const item of itemsSorted) {
+    groupCounts[item.group] = (groupCounts[item.group] ?? 0) + 1;
+  }
+
+  sitesNav.innerHTML = WEBSITES.map(
+    (site) =>
+      `<a class="site-btn plate-${site.plate}" href="${escHtml(site.url)}" ` +
+      `target="_blank" rel="noopener noreferrer" title="${escHtml(site.desc)}">` +
+      `<i class="${site.icon}" aria-hidden="true"></i><span>${escHtml(site.name)}</span></a>`,
+  ).join('');
+
+  const railParts: string[] = [];
+  for (const group of GROUPS) {
+    const pressed = group.id === 'featured' ? 'true' : 'false';
+    const count = groupCounts[group.id] ?? 0;
+    railParts.push(
+      `<button type="button" class="rail-btn" data-group="${group.id}" aria-pressed="${pressed}">` +
+        `<span>${escHtml(group.label)}</span>` +
+        `<span class="rail-count">${count}</span>` +
+        '</button>',
+    );
+    if (group.id === 'all') {
+      railParts.push('<hr class="rail-sep" aria-hidden="true">');
+    }
+  }
+  railList.innerHTML = railParts.join('');
+
+  railRooms.innerHTML = WII_ROOMS.map((room) => {
+    const iconHtml =
+      room.iconKind === 'hbc'
+        ? HBC_ICON_SVG
+        : `<i class="${room.faIcon}" aria-hidden="true"></i>`;
+    return `<a href="${escHtml(room.url)}">${iconHtml}<span>${escHtml(room.label)}</span></a>`;
+  }).join('');
+
+  socialsGrid.innerHTML = SOCIALS.map(
+    (social) =>
+      `<li><a class="social-card plate-${social.plate}" href="${escHtml(social.url)}" ` +
+      'target="_blank" rel="noopener noreferrer">' +
+      `<span class="l-role"><i class="${social.icon}" aria-hidden="true"></i>${escHtml(social.role)}</span>` +
+      `<span class="l-val">${escHtml(social.value)}</span>` +
+      '</a></li>',
+  ).join('');
+
+  const platforms = [...new Set(itemsSorted.flatMap((item) => item.platforms))].sort((a, b) =>
+    a.toLowerCase().localeCompare(b.toLowerCase()),
+  );
+  for (const platform of platforms) {
+    const opt = document.createElement('option');
+    opt.value = platform.toLowerCase();
+    opt.textContent = platform;
+    platEl.appendChild(opt);
+  }
+
+  const rows = itemsSorted.map((item) => buildRow(item, item.id === initialId));
+  const byAzOrder = [...rows];
+  listEl.append(...rows);
+
+  const railBtns = [...railList.querySelectorAll<HTMLButtonElement>('.rail-btn')];
+
+  function syncTheme(): void {
+    const isLight = root.dataset.theme === 'light';
+    themeLabel.textContent = isLight ? 'Dark' : 'Light';
+    themeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    if (themeColorMeta) {
+      themeColorMeta.content = isLight ? '#ffffff' : '#14151b';
+    }
+  }
+
+  syncTheme();
+
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {}
+    syncTheme();
+  });
+
+  let activeGroup: GroupId = 'featured';
+  let activeSort: 'az' | 'updated' = 'az';
+  let selectedId = initialId;
+  let lastTrigger: HTMLElement | null = null;
+
+  function selectItem(id: string, openDialogIfNarrow: boolean): void {
+    const item = byId.get(id);
+    if (!item) return;
+
+    selectedId = id;
+    for (const row of rows) {
+      row.dataset.selected = String(row.dataset.id === id);
+    }
+
+    const markup = renderInspector(item);
+    inspPane.innerHTML = markup;
+
+    if (openDialogIfNarrow && !wideQuery.matches) {
+      dlgBody.innerHTML = markup;
+      if (!dlg.open) dlg.showModal();
+    }
+  }
+
+  function applyFilters(): void {
+    const query = searchEl.value.trim().toLowerCase();
+    const platform = platEl.value;
+
+    clearEl.hidden = query.length === 0;
+    listEl.dataset.scoped = String(activeGroup !== 'all' && activeGroup !== 'featured');
+
+    const ordered =
+      activeSort === 'updated'
+        ? [...byAzOrder].sort((a, b) =>
+            (b.dataset.updated ?? '').localeCompare(a.dataset.updated ?? ''),
+          )
+        : byAzOrder;
+
+    for (const row of ordered) {
+      listEl.appendChild(row);
+    }
+
+    let shown = 0;
+    let firstVisibleId: string | null = null;
+    let selectedStillVisible = false;
+
+    for (const row of ordered) {
+      const matchGroup =
+        activeGroup === 'all' ||
+        (activeGroup === 'featured'
+          ? row.dataset.featured === 'true'
+          : row.dataset.group === activeGroup);
+      const rowPlats = (row.dataset.plats ?? '').split('|');
+      const matchPlatform = platform === 'all' || rowPlats.includes(platform);
+      const matchQuery = !query || (row.dataset.search ?? '').includes(query);
+      const visible = matchGroup && matchPlatform && matchQuery;
+
+      row.hidden = !visible;
+      if (visible) {
+        shown++;
+        if (!firstVisibleId) firstVisibleId = row.dataset.id ?? null;
+        if (row.dataset.id === selectedId) selectedStillVisible = true;
+      }
+    }
+
+    matchCount.textContent = `${shown} of ${rows.length}`;
+    emptyBox.hidden = shown > 0;
+
+    if (shown > 0 && !selectedStillVisible && firstVisibleId) {
+      selectItem(firstVisibleId, false);
+    }
+  }
+
+  for (const btn of railBtns) {
+    btn.addEventListener('click', () => {
+      activeGroup = (btn.dataset.group as GroupId) ?? 'all';
+      for (const other of railBtns) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      }
+      applyFilters();
+    });
+  }
+
+  for (const btn of sortBtns) {
+    btn.addEventListener('click', () => {
+      activeSort = btn.dataset.sort === 'updated' ? 'updated' : 'az';
+      for (const other of sortBtns) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      }
+      applyFilters();
+    });
+  }
+
+  searchEl.addEventListener('input', applyFilters);
+  platEl.addEventListener('change', applyFilters);
+
+  clearEl.addEventListener('click', () => {
+    searchEl.value = '';
+    applyFilters();
+    searchEl.focus();
+  });
+
+  resetAll.addEventListener('click', () => {
+    searchEl.value = '';
+    platEl.value = 'all';
+    activeGroup = 'all';
+    for (const btn of railBtns) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.group === 'all'));
+    }
+    applyFilters();
+  });
+
+  listEl.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const btn = target?.closest<HTMLButtonElement>('[data-select]');
+    if (!btn || !btn.dataset.select) return;
+
+    lastTrigger = btn;
+    selectItem(btn.dataset.select, true);
+  });
+
+  dlgClose.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (event) => {
+    if (event.target === dlg) dlg.close();
+  });
+  dlg.addEventListener('close', () => {
+    if (lastTrigger) lastTrigger.focus();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key === '/' &&
+      document.activeElement !== searchEl &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.altKey
+    ) {
+      const tag = document.activeElement?.tagName;
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+        event.preventDefault();
+        searchEl.focus();
+      }
+    } else if (event.key === 'Escape' && document.activeElement === searchEl && searchEl.value) {
+      searchEl.value = '';
+      applyFilters();
+    }
+  });
+
+  matchCount.textContent = `${featuredItems.length} of ${rows.length}`;
+  selectItem(selectedId, false);
+}
+
+init();

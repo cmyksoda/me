@@ -1,120 +1,1051 @@
-export type Project = {
+export type Plate = 'c' | 'm' | 'y';
+
+export type GroupId =
+  | 'featured'
+  | 'all'
+  | 'apps'
+  | 'wii-homebrew'
+  | 'forwarders'
+  | 'other-homebrew'
+  | 'patches'
+  | 'misc';
+
+export type ImgMode =
+  | 'square'
+  | 'app'
+  | 'contain'
+  | 'emoji'
+  | 'fa'
+  | 'banner'
+  | 'cutout'
+  | 'channel'
+  | 'screen'
+  | 'wide'
+  | 'wide-dark';
+
+export interface WebsiteLink {
+  name: string;
+  url: string;
+  desc: string;
+  plate: Plate;
+  icon: string;
+}
+
+export interface RoomLink {
+  label: string;
+  url: string;
+  iconKind: 'fa' | 'hbc';
+  faIcon?: string;
+}
+
+export interface SocialLink {
+  role: string;
+  value: string;
+  url: string;
+  icon: string;
+  plate: Plate;
+}
+
+export interface CategoryGroup {
+  id: GroupId;
+  label: string;
+}
+
+export interface ProjectEntry {
+  id: string;
   title: string;
-  /** Supports inline *emphasis* and [links](https://example.com). */
-  description: string;
-  color: 'pink' | 'cyan' | 'lilac' | 'yellow';
-  art: 'flower' | 'orbit' | 'window' | 'heart' | 'disc' | 'sparkles';
-  /** Path relative to public/. Empty uses the emoji or illustrated fallback. */
-  image: string;
-  imageAlt: string;
-  /** Shown instead of `image` in dark mode, for art that would vanish on a dark card. */
-  imageDark?: string;
-  roundedImage?: boolean;
-  /** Display zoom for icons with transparent padding. */
-  imageScale?: number;
-  imageOffset?: [number, number];
-  imageWidth?: number;
+  group: Exclude<GroupId, 'featured' | 'all'>;
+  groupLabel: string;
+  featured: boolean;
+  updated: string;
+  summary: string;
+  detail: string;
+  platforms: string[];
+  lang: string;
+  version: string;
+  status: '' | 'WIP' | 'Beta' | 'Collab' | 'Archived';
+  repo: string;
+  url: string;
+  releaseUrl: string;
+  extraLinks?: [string, string][];
+  img?: string;
+  imgDark?: string;
   emoji?: string;
-  url: string;
-};
+  faIcon?: string;
+  imgMode: ImgMode;
+  author: string;
+}
 
-/** A whole subpage of the site, shown by a capture of the page itself. */
-export type Room = {
-  title: string;
-  color: Project['color'];
-  /** Path relative to public/, a 16:9 capture of the room. */
-  image: string;
-  imageAlt: string;
-  /** Path of the subpage, relative to the homepage. */
-  url: string;
-};
-
-export const rooms: Room[] = [
+export const WEBSITES: WebsiteLink[] = [
   {
-    title: 'Wii Forwarder Channels',
-    color: 'cyan',
-    image: 'projects/wii-forwarders.webp',
-    imageAlt: 'The Wii Menu, with cmyksoda\'s forwarder channels in its slots',
-    url: 'wii-forwarders/',
+    name: 'Sump.Stream',
+    url: 'https://sump.stream/',
+    desc: '24/7 synchronous broadcast of every sump on YouTube',
+    plate: 'c',
+    icon: 'fa-solid fa-droplet',
   },
   {
-    title: 'Wii Homebrew Apps',
-    color: 'pink',
-    image: 'projects/wii-homebrew.webp',
-    imageAlt: 'The Homebrew Channel, listing cmyksoda\'s Wii homebrew apps',
-    url: 'wii-homebrew/',
+    name: 'Coaster Ranker',
+    url: 'https://coasters.cmyksoda.cc/',
+    desc: 'Pairwise roller coaster credit ranker',
+    plate: 'm',
+    icon: 'fa-solid fa-ranking-star',
   },
   {
-    title: 'Colorful Wii Menu Themes',
-    color: 'lilac',
-    image: 'projects/wii-themes.webp',
-    imageAlt: 'The Colorful Wii Menu Themes page, with Piink, ten more colors and a rainbow to choose from',
-    url: 'wii-themes/',
+    name: 'HRT Resources',
+    url: 'https://hrt.cmyksoda.cc/',
+    desc: 'Public mirror archiving DIYHRT resources',
+    plate: 'y',
+    icon: 'fa-solid fa-heart',
   },
 ];
 
-export const projects: Project[] = [
+export const WII_ROOMS: RoomLink[] = [
   {
+    label: 'Wii Menu',
+    url: './wii-forwarders/',
+    iconKind: 'fa',
+    faIcon: 'fa-solid fa-tv',
+  },
+  {
+    label: 'Homebrew Channel',
+    url: './wii-homebrew/',
+    iconKind: 'hbc',
+  },
+  {
+    label: 'Colorful Wii Menu Themes',
+    url: './wii-themes/',
+    iconKind: 'fa',
+    faIcon: 'fa-solid fa-palette',
+  },
+];
+
+export const SOCIALS: SocialLink[] = [
+  {
+    role: 'Blog',
+    value: 'blog.cmyksoda.cc',
+    url: 'https://blog.cmyksoda.cc/',
+    icon: 'fa-solid fa-book-open',
+    plate: 'm',
+  },
+  {
+    role: 'GitHub',
+    value: 'github.com/cmyksoda',
+    url: 'https://github.com/cmyksoda',
+    icon: 'fa-brands fa-github',
+    plate: 'y',
+  },
+  {
+    role: 'Bandcamp',
+    value: 'serifmusic.bandcamp.com',
+    url: 'https://serifmusic.bandcamp.com/',
+    icon: 'fa-brands fa-bandcamp',
+    plate: 'c',
+  },
+  {
+    role: 'Twitter',
+    value: 'x.com/cmyksoda',
+    url: 'https://x.com/cmyksoda',
+    icon: 'fa-brands fa-twitter',
+    plate: 'c',
+  },
+  {
+    role: 'YouTube',
+    value: 'youtube.com/@cmyksoda',
+    url: 'https://www.youtube.com/@cmyksoda',
+    icon: 'fa-brands fa-youtube',
+    plate: 'm',
+  },
+  {
+    role: 'Ko-fi',
+    value: 'ko-fi.com/cmyksoda',
+    url: 'https://ko-fi.com/cmyksoda',
+    icon: 'fa-solid fa-mug-hot',
+    plate: 'y',
+  },
+];
+
+export const GROUPS: CategoryGroup[] = [
+  { id: 'featured', label: 'Featured' },
+  { id: 'all', label: 'All projects' },
+  { id: 'apps', label: 'Apps & tools' },
+  { id: 'wii-homebrew', label: 'Wii homebrew' },
+  { id: 'forwarders', label: 'Wii Forwarders' },
+  { id: 'other-homebrew', label: 'Other console homebrew' },
+  { id: 'patches', label: 'Patches & ports' },
+  { id: 'misc', label: 'Misc.' },
+];
+
+export const PROJECTS: ProjectEntry[] = [
+  {
+    id: 'savepoint',
     title: 'Savepoint',
-    description: 'A cute, simple Android app for keeping your place in your games. Organize your now-playing into shelves, keep a backlog, and track your play history with the Play Log. Also includes the option to log encounters in Pokémon shiny hunts! Your library is local-only, on your phone, with no account required.',
-    color: 'pink', art: 'heart',
-    image: 'projects/savepoint.svg', imageAlt: 'Savepoint icon: a pink handheld game console with a white heart on its screen, on a midnight blue and plum circle',
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: true,
+    updated: '2026-11-13T17:52:05Z',
+    summary: 'Android app for game shelves, backlogs, play logs, and shiny hunts.',
+    detail:
+      'Organize your now-playing into shelves, keep a backlog, and track your play history with ' +
+      'the Play Log. Includes an encounter counter for Pokemon shiny hunts. Your library stays ' +
+      'local on your phone with no account required.',
+    platforms: ['Android'],
+    lang: 'Kotlin',
+    version: 'v0.7.1',
+    status: '',
+    repo: 'cmyksoda/Savepoint',
     url: 'https://github.com/cmyksoda/Savepoint',
+    releaseUrl: 'https://github.com/cmyksoda/Savepoint/releases/latest/',
+    img: './projects/savepoint.svg',
+    imgMode: 'app',
+    author: 'cmyksoda',
   },
   {
+    id: 'viola',
     title: 'Viola',
-    description: 'A desktop and mobile app for using Claude Code on API credits. Made for Max and Ultra subscribers to get the most out of their monthly credits while still working similar to how they normally would. Includes a live credits counter and a collection of themes, even a Windows 95-inspired one.',
-    color: 'yellow', art: 'flower',
-    image: 'projects/viola.svg', imageAlt: 'Viola icon: a white eight-petal flower on a terracotta rounded square',
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: true,
+    updated: '2026-11-21T23:58:16Z',
+    summary: 'Desktop and mobile app for running Claude Code on API credits with a live counter.',
+    detail:
+      'Made for Max and Ultra subscribers to get the most out of monthly credits while working ' +
+      'the way they normally do. Includes a live credits counter and a collection of themes, ' +
+      'including a Windows 95 inspired one.',
+    platforms: ['Desktop', 'Android'],
+    lang: 'Python',
+    version: 'v1.1.0',
+    status: '',
+    repo: 'cmyksoda/Viola',
     url: 'https://github.com/cmyksoda/Viola',
+    releaseUrl: 'https://github.com/cmyksoda/Viola/releases/latest/',
+    img: './projects/viola.svg',
+    imgMode: 'app',
+    author: 'cmyksoda',
   },
   {
+    id: 'nightlight',
     title: 'Nightlight',
-    description: 'An Android dream journal you speak into as you wake. Recordings go to your own computer over [Tailscale](https://tailscale.com) to be transcribed, and the coding agent you already use, like Claude Code or Codex, reads the transcripts. It notices recurring patterns, and can help you learn to lucid dream, if you\'d like.',
-    color: 'lilac', art: 'sparkles',
-    image: 'projects/nightlight.svg', imageAlt: 'Nightlight icon: a pale crescent moon and a small four-point star on a deep indigo night sky',
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: true,
+    updated: '2026-11-11T21:24:52Z',
+    summary:
+      'Android dream journal you speak into as you wake, synced over Tailscale for your agent.',
+    detail:
+      'Recordings go to your own computer over Tailscale to be transcribed, and the coding ' +
+      'agent you already use (Claude Code, Codex, Antigravity, Grok, or OpenCode) reads the ' +
+      'transcripts to notice recurring patterns and help with lucid dreaming.',
+    platforms: ['Android'],
+    lang: 'Kotlin',
+    version: 'v0.4.1',
+    status: '',
+    repo: 'cmyksoda/Nightlight',
     url: 'https://github.com/cmyksoda/Nightlight',
+    releaseUrl: 'https://github.com/cmyksoda/Nightlight/releases/latest/',
+    img: './projects/nightlight.svg',
+    imgMode: 'app',
+    author: 'cmyksoda',
   },
   {
-    title: 'MiiKit',
-    description: 'A C library that lets Wii homebrew apps read, edit, and draw Miis, as official Wii games do. Miis are drawn in 3D with the Wii\'s own faces and bodies, read straight from the console. Started as sdk/mii by the [hbc-reborn](https://github.com/Monsterray/hbc-reborn) developers. [MiiKit Demo](https://github.com/cmyksoda/MiiKit-Demo) shows it in action if you\'d like to see it work. Public domain (CC0).',
-    color: 'cyan', art: 'flower',
-    image: 'projects/miikit.png', imageAlt: 'A smiling Mii in an orange shirt, drawn by MiiKit',
-    url: 'https://github.com/cmyksoda/MiiKit',
-  },
-  {
+    id: 'ac-clock',
     title: 'Animal Crossing Desktop Clock Plasmoid',
-    description: 'I brought the [original Animal Crossing desktop clock](https://archive.org/details/AnimalCrossingDesktopClock), rediscovered by [@MrTalida](https://x.com/MrTalida), to Linux as a KDE Plasma widget. Includes a replica of its network test page, plus 24-hour time, the option to turn off the blinking colon, and other new features and settings.',
-    color: 'lilac', art: 'disc',
-    image: 'projects/animal-crossing-clock.png', imageAlt: 'Animal Crossing desktop clock with circular date and time digits', imageScale: 1.17, imageOffset: [-6, -2],
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: false,
+    updated: '2026-10-21T20:43:41Z',
+    summary: 'Port of the rediscovered Animal Crossing desktop clock to KDE Plasma on Linux.',
+    detail:
+      'Brings the original Animal Crossing desktop clock (rediscovered by @MrTalida) to Linux ' +
+      'as a KDE Plasma widget. Includes a replica of its network test page, 24-hour time, an ' +
+      'option to disable the blinking colon, and extra settings.',
+    platforms: ['Linux', 'Desktop'],
+    lang: 'QML',
+    version: 'v1.0.1',
+    status: '',
+    repo: 'cmyksoda/AC-Desktop-Clock-Plasmoid',
     url: 'https://github.com/cmyksoda/AC-Desktop-Clock-Plasmoid',
+    releaseUrl: 'https://github.com/cmyksoda/AC-Desktop-Clock-Plasmoid/releases/latest/',
+    img: './projects/animal-crossing-clock.png',
+    imgMode: 'cutout',
+    author: 'cmyksoda',
   },
   {
+    id: 'riitube-at-home',
     title: 'RiiTube at Home',
-    description: 'Inspired by the official RiiTube service, this is a LAN version for WiiMC-SS. Search YouTube, prepare a video on your server, and watch a complete, seekable copy on the Wii. Videos are saved on your home server/computer and are able to be rewatched or deleted at any time.',
-    color: 'cyan', art: 'window',
-    image: 'projects/riitube-at-home.svg', imageDark: 'projects/riitube-at-home-dark.svg', imageAlt: 'RiiTube logo', imageWidth: 180,
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: true,
+    updated: '2026-11-26T20:01:34Z',
+    summary: 'Self-hosted LAN YouTube companion server for WiiMC-SS.',
+    detail:
+      'Inspired by RiiTube, this LAN companion lets you search YouTube, prepare a complete ' +
+      'seekable copy on your home server, and watch it on the Wii. Saved videos stay on your ' +
+      'server to rewatch or delete anytime.',
+    platforms: ['Server', 'Wii'],
+    lang: 'Python',
+    version: 'v1.2.2',
+    status: '',
+    repo: 'cmyksoda/RiiTube-at-Home',
     url: 'https://github.com/cmyksoda/RiiTube-at-Home',
+    releaseUrl: 'https://github.com/cmyksoda/RiiTube-at-Home/releases/latest/',
+    img: './projects/riitube-at-home.svg',
+    imgDark: './projects/riitube-at-home-dark.svg',
+    imgMode: 'wide',
+    author: 'cmyksoda',
   },
   {
-    title: 'Sump.Stream',
-    description: '24/7 synchronous broadcast of (almost) every sump on YouTube. Why? Sump.\nVideos collected through extensive sump-related YouTube searches are shuffled daily using a shared seed. The current time determines where everyone tunes into the broadcast. The site is fully static, with no broadcast server to run.',
-    color: 'cyan', art: 'orbit',
-    image: '', imageAlt: '', emoji: '💧',
-    url: 'https://sump.stream/',
-  },
-  {
+    id: 'krillion-zen',
     title: 'Krillion - Zen Edition',
-    description: 'A modpack for the daily game Krillion. Designed for maximum stresslessness. The 25-second timer is removed and Google OAuth is replaced with a simplified local database, complete with leaderboards for comparing daily and all-time best scores with your friends. Self-hostable.',
-    color: 'yellow', art: 'heart',
-    image: 'projects/krillion.png', imageAlt: 'A bright pink pixel-art krill', imageScale: 1.45,
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: false,
+    updated: '2026-10-29T01:55:24Z',
+    summary:
+      'Self-hostable timer-free modpack for the daily game Krillion with local leaderboards.',
+    detail:
+      'Removes the 25-second timer and replaces Google OAuth with a lightweight local database, ' +
+      'complete with daily and all-time leaderboards for comparing scores with friends.',
+    platforms: ['Server'],
+    lang: 'JavaScript',
+    version: '',
+    status: '',
+    repo: 'cmyksoda/Krillion-Zen',
     url: 'https://github.com/cmyksoda/Krillion-Zen',
+    releaseUrl: '',
+    img: './projects/krillion.png',
+    imgMode: 'contain',
+    author: 'cmyksoda',
   },
   {
-    title: 'Coaster Ranker',
-    description: 'Rank your favorite roller coasters two at a time, without chasing the “right” opinion. Import your credit list and build a top 10, top 50, or full ranking. Expanded from a Claude Artifact made by a friend of a friend, now including an expansive image database.',
-    color: 'pink', art: 'sparkles',
-    image: 'projects/coaster-ranker.png', imageAlt: 'Coaster Ranker C/R logo',
-    url: 'https://coasters.cmyksoda.cc/',
+    id: 'bsx-station',
+    title: 'bsx-station',
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: false,
+    updated: '2026-10-29T01:55:23Z',
+    summary: 'Self-hosted St.GIGA broadcast server for BS-X GX over plain HTTP.',
+    detail:
+      'Works through a catalog of Satellaview programs on a schedule, packages whatever is on ' +
+      'air into SatellaWave channel data, and serves it to BS-X GX receivers over HTTP ' +
+      'alongside a TV-guide page.',
+    platforms: ['Server'],
+    lang: 'Python',
+    version: '',
+    status: 'WIP',
+    repo: 'cmyksoda/bsx-station',
+    url: 'https://github.com/cmyksoda/bsx-station',
+    releaseUrl: '',
+    faIcon: 'fa-solid fa-satellite-dish',
+    imgMode: 'fa',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'wiijukebox',
+    title: 'WiiJukebox',
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: false,
+    updated: '2026-10-19T19:09:13Z',
+    summary: 'Wii music player and server for your local library, internet radio, and streams.',
+    detail: '',
+    platforms: ['Server', 'Wii'],
+    lang: 'JavaScript',
+    version: '',
+    status: 'WIP',
+    repo: 'cmyksoda/WiiJukebox',
+    url: 'https://github.com/cmyksoda/WiiJukebox',
+    releaseUrl: '',
+    img: './projects/wiijukebox.svg',
+    imgMode: 'contain',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'wiiradio-bridge',
+    title: 'wiiradio-stream-bridge',
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: false,
+    updated: '2026-10-29T04:07:42Z',
+    summary: 'Lightweight bridge for listening to modern internet radio streams on the Wii.',
+    detail:
+      'Translates modern HTTPS and codec streams into WiiRadio-friendly audio streams on your ' +
+      'local network.',
+    platforms: ['Server', 'Wii'],
+    lang: 'JavaScript',
+    version: 'v1.1.0',
+    status: '',
+    repo: 'cmyksoda/wiiradio-stream-bridge',
+    url: 'https://github.com/cmyksoda/wiiradio-stream-bridge',
+    releaseUrl: 'https://github.com/cmyksoda/wiiradio-stream-bridge/releases/latest/',
+    img: './projects/wiiradio-bridge.png',
+    imgMode: 'contain',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'am2r-gx',
+    title: 'AM2R GX',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: true,
+    updated: '2026-11-28T16:50:56Z',
+    summary: 'AM2R 1.5.5 (Another Metroid 2 Remake) for the Wii, running on Butterscotch.',
+    detail:
+      'Runs AM2R 1.5.5 Community Update on the Wii using Butterscotch, an open-source ' +
+      'GameMaker runner with native GX rendering. Bring your own AM2R 1.1 zip and the first ' +
+      'boot builds 1.5.5 automatically.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v1.3.3',
+    status: '',
+    repo: 'cmyksoda/AM2R-GX',
+    url: 'https://github.com/cmyksoda/AM2R-GX',
+    releaseUrl: 'https://github.com/cmyksoda/AM2R-GX/releases/latest/',
+    img: './projects/hbc-AM2R-GX.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'vbcgx',
+    title: 'VBoy Color GX',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: true,
+    updated: '2026-11-15T18:13:28Z',
+    summary: 'Wii and Wii U port of VBoy Color, bringing full color to Virtual Boy games.',
+    detail:
+      "Port of VBoy Color using Tantric's GX frontend, tuned for steady performance across " +
+      'official games with multiple color palettes and support for Wii Remote, Nunchuk, ' +
+      'Classic, GameCube, Pro Controller, and GamePad.',
+    platforms: ['Wii', 'Wii U'],
+    lang: 'C++',
+    version: 'v2.0.2',
+    status: '',
+    repo: 'cmyksoda/vbcgx',
+    url: 'https://github.com/cmyksoda/vbcgx',
+    releaseUrl: 'https://github.com/cmyksoda/vbcgx/releases/latest/',
+    extraLinks: [['Speed benchmark', './vbcgx/bench/']],
+    img: './projects/hbc-vbcgx.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'vectrexwii',
+    title: 'VectrexWii',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-10-03T19:45:13Z',
+    summary: 'Wii port of Vecx, a Vectrex vector console emulator.',
+    detail:
+      'Originally ported by Aruskano and maintained by me to bring the look and feel of the ' +
+      'Vectrex to the Wii.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v0.8',
+    status: '',
+    repo: 'cmyksoda/vectrexwii',
+    url: 'https://github.com/cmyksoda/vectrexwii',
+    releaseUrl: 'https://github.com/cmyksoda/vectrexwii/releases/latest/',
+    extraLinks: [['WiiBrew page', 'https://wiibrew.org/wiki/VectrexWii']],
+    img: './projects/hbc-vectrexwii.png',
+    imgMode: 'banner',
+    author: 'Aruskano, cmyksoda',
+  },
+  {
+    id: 'miikit',
+    title: 'MiiKit',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: true,
+    updated: '2026-11-05T07:09:50Z',
+    summary: 'Public-domain C library for reading, editing, and drawing native 3D Miis on the Wii.',
+    detail:
+      'Gives Wii homebrew apps the same 3D Mii rendering as official Wii games, reading faces ' +
+      'and bodies straight from the console. Started as sdk/mii by the hbc-reborn developers. ' +
+      'Public domain (CC0).',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: '',
+    status: '',
+    repo: 'cmyksoda/MiiKit',
+    url: 'https://github.com/cmyksoda/MiiKit',
+    releaseUrl: '',
+    extraLinks: [['MiiKit Demo', 'https://github.com/cmyksoda/MiiKit-Demo']],
+    img: './projects/miikit.png',
+    imgMode: 'contain',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'miikit-demo',
+    title: 'MiiKit Demo',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-11-05T06:56:11Z',
+    summary: 'Wii homebrew demo displaying every Mii stored on your console in 3D.',
+    detail: '',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v1.0.2',
+    status: '',
+    repo: 'cmyksoda/MiiKit-Demo',
+    url: 'https://github.com/cmyksoda/MiiKit-Demo',
+    releaseUrl: 'https://github.com/cmyksoda/MiiKit-Demo/releases/latest/',
+    img: './projects/hbc-MiiKit-Demo.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'bird-and-beans-gx',
+    title: 'Bird & Beans GX',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-11-03T00:38:32Z',
+    summary: 'Native Wii port of Bird & Beans / Pyoro (DSiWare).',
+    detail:
+      'Includes both games, original gameplay code, music, sound effects, a new title screen ' +
+      'and pause menu, and Wii Remote, Nunchuk, Classic, and GameCube controller support. ' +
+      'Bring your own USA .nds ROM.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v1.1.0',
+    status: '',
+    repo: 'cmyksoda/Bird-and-Beans-GX',
+    url: 'https://github.com/cmyksoda/Bird-and-Beans-GX',
+    releaseUrl: 'https://github.com/cmyksoda/Bird-and-Beans-GX/releases/latest/',
+    img: './projects/hbc-Bird-and-Beans-GX.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'paper-airplane-chase-gx',
+    title: 'Paper Airplane Chase GX',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-11-03T00:38:36Z',
+    summary: 'Native Wii port of Paper Airplane Chase / Paper Plane (DSiWare).',
+    detail:
+      'Includes Endless, all eight Time Attack courses, and local two-player Race with ' +
+      'original gameplay code, music, and sound effects. Bring your own USA .nds ROM.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v1.1.0',
+    status: '',
+    repo: 'cmyksoda/Paper-Airplane-Chase-GX',
+    url: 'https://github.com/cmyksoda/Paper-Airplane-Chase-GX',
+    releaseUrl: 'https://github.com/cmyksoda/Paper-Airplane-Chase-GX/releases/latest/',
+    img: './projects/hbc-Paper-Airplane-Chase-GX.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'ascii-odyssey',
+    title: 'ASCII Odyssey',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-11-12T00:28:58Z',
+    summary: 'Generative tracker music and ASCII light shows on the Nintendo Wii.',
+    detail:
+      'Press Start to compose a fresh seed-based tracker voyage with an all-text visual show ' +
+      'that reacts to the beat across ten genres, a hundred scenes, and sixty color palettes.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v1.1.0',
+    status: '',
+    repo: 'cmyksoda/ASCII-Odyssey',
+    url: 'https://github.com/cmyksoda/ASCII-Odyssey',
+    releaseUrl: 'https://github.com/cmyksoda/ASCII-Odyssey/releases/latest/',
+    img: './projects/hbc-ASCII-Odyssey.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'wiicam',
+    title: 'WiiCam',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-11-12T22:46:51Z',
+    summary: 'USB webcam photo and video recorder with audio for the Wii.',
+    detail:
+      'Live preview, 3/5/10 second countdown timers, and AVI video recording with sound on ' +
+      'compatible UVC 1.0 MJPEG cameras, saving photos and clips directly to SD for viewing ' +
+      'in the Photo Channel.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v1.0.0-beta',
+    status: 'Beta',
+    repo: 'cmyksoda/WiiCam',
+    url: 'https://github.com/cmyksoda/WiiCam',
+    releaseUrl: 'https://github.com/cmyksoda/WiiCam/releases/latest/',
+    img: './projects/hbc-WiiCam.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'wiieas',
+    title: 'WiiEAS',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-10-30T06:34:10Z',
+    summary: 'Live US Emergency Alert System viewer styled after DASDEC broadcast hardware.',
+    detail:
+      'Fetches active alerts from the public GlobalEAS Central Alert Repository and displays ' +
+      'them on the Wii in the style of DASDEC hardware, with audio playback and auto-play ' +
+      'browsing.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v1.0.2',
+    status: '',
+    repo: 'cmyksoda/WiiEAS',
+    url: 'https://github.com/cmyksoda/WiiEAS',
+    releaseUrl: 'https://github.com/cmyksoda/WiiEAS/releases/latest/',
+    img: './projects/hbc-WiiEAS.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'empty-slot-creator',
+    title: 'Empty Slot Creator',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-11-04T09:09:58Z',
+    summary: 'Homebrew Channel app that generates invisible Wii Menu forwarder WADs.',
+    detail:
+      'Pick any installed homebrew app to build a WAD channel that looks identical to an ' +
+      'unused Wii Menu slot until hovered, complete with gentle white noise banner audio.',
+    platforms: ['Wii'],
+    lang: 'C / Python',
+    version: 'v1.0.1',
+    status: '',
+    repo: 'cmyksoda/empty-slot-creator',
+    url: 'https://github.com/cmyksoda/empty-slot-creator',
+    releaseUrl: 'https://github.com/cmyksoda/empty-slot-creator/releases/latest/',
+    img: './projects/hbc-empty-slot-creator.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'bs-x-gx',
+    title: 'BS-X GX',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-10-21T20:43:20Z',
+    summary: 'Live Satellaview station receiver for the Nintendo Wii.',
+    detail:
+      'Boots your Wii straight into the 1995 BS-X town and tunes into a broadcast station ' +
+      'over the network so you can download whatever is airing into an emulated persistent ' +
+      '8M memory pack.',
+    platforms: ['Wii'],
+    lang: 'C++',
+    version: '',
+    status: 'WIP',
+    repo: 'cmyksoda/BS-X-GX',
+    url: 'https://github.com/cmyksoda/BS-X-GX',
+    releaseUrl: '',
+    extraLinks: [['bsx-station server', 'https://github.com/cmyksoda/bsx-station']],
+    img: './projects/hbc-bs-x-gx.png',
+    imgMode: 'cutout',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'tanka',
+    title: 'Tanka',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-10-21T20:47:43Z',
+    summary: 'Work-in-progress Haiku-based operating system distribution for the Nintendo Wii.',
+    detail: '',
+    platforms: ['Wii'],
+    lang: 'C++',
+    version: '',
+    status: 'WIP',
+    repo: 'cmyksoda/Tanka',
+    url: 'https://github.com/cmyksoda/Tanka',
+    releaseUrl: '',
+    img: './projects/tanka.png',
+    imgMode: 'banner',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'godmodewii',
+    title: 'GodModeWii',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: true,
+    updated: '2026-12-03T20:38:53Z',
+    summary: 'Text-mode GodMode9-style file manager for the Wii (collab with quatric).',
+    detail:
+      'Collaboration with quatric. Browse SD, USB, NAND, SEEPROM, disc drives, and console ' +
+      'keys, export Miis, install WADs, and launch homebrew from one text-mode interface.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v0.21.0',
+    status: 'Collab',
+    repo: 'quatric/GodModeWii',
+    url: 'https://github.com/quatric/GodModeWii',
+    releaseUrl: 'https://github.com/quatric/GodModeWii/releases/latest/',
+    img: './projects/hbc-GodModeWii.png',
+    imgMode: 'banner',
+    author: 'quatric, cmyksoda',
+  },
+  {
+    id: 'netsurf-wii',
+    title: 'NetSurf Wii',
+    group: 'wii-homebrew',
+    groupLabel: 'Wii homebrew',
+    featured: false,
+    updated: '2026-11-29T21:42:51Z',
+    summary:
+      'Port of the lightweight NetSurf web browser with HTTPS to the Wii (collab with quatric).',
+    detail:
+      'Collaboration with quatric porting NetSurf 3.12 with HTTPS via curl and mbedTLS, ' +
+      'usable with Wii Remote, Classic, GameCube, Pro Controller, or USB keyboard and mouse.',
+    platforms: ['Wii'],
+    lang: 'C',
+    version: 'v1.2.0',
+    status: 'Collab',
+    repo: 'quatric/netsurf-wii',
+    url: 'https://github.com/quatric/netsurf-wii',
+    releaseUrl: 'https://github.com/quatric/netsurf-wii/releases/latest/',
+    img: './projects/hbc-netsurf-wii.png',
+    imgMode: 'banner',
+    author: 'quatric, cmyksoda',
+  },
+
+  {
+    id: 'wii-forwarders',
+    title: 'Wii-Forwarders',
+    group: 'forwarders',
+    groupLabel: 'Wii Forwarders',
+    featured: false,
+    updated: '2026-11-05T06:03:19Z',
+    summary: 'Meta-repository collecting all of my custom Wii Menu forwarder channels.',
+    detail:
+      'Central index for every custom animated Wii Menu forwarder channel WAD. You can also ' +
+      'browse and preview every channel banner interactively in the Wii Menu room.',
+    platforms: ['Wii'],
+    lang: 'WAD / Python',
+    version: '',
+    status: '',
+    repo: 'cmyksoda/Wii-Forwarders',
+    url: 'https://github.com/cmyksoda/Wii-Forwarders',
+    releaseUrl: '',
+    extraLinks: [['Interactive Wii Menu preview', './wii-forwarders/']],
+    img: './projects/wii-forwarders.webp',
+    imgMode: 'channel',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'fwd-godmodewii',
+    title: 'GodModeWii Forwarder Channel',
+    group: 'forwarders',
+    groupLabel: 'Wii Forwarders',
+    featured: false,
+    updated: '2026-11-04T11:27:59Z',
+    summary: 'Custom Wii Menu forwarder channel WAD for GodModeWii (GMWA).',
+    detail: '',
+    platforms: ['Wii'],
+    lang: 'Python',
+    version: 'v1.0.0',
+    status: '',
+    repo: 'cmyksoda/godmodewii-forwarder-channel',
+    url: 'https://github.com/cmyksoda/godmodewii-forwarder-channel',
+    releaseUrl: 'https://github.com/cmyksoda/godmodewii-forwarder-channel/releases/latest/',
+    img: './projects/fwd-godmodewii.png',
+    imgMode: 'channel',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'fwd-vbcgx',
+    title: 'VBoy Color GX Forwarder Channel',
+    group: 'forwarders',
+    groupLabel: 'Wii Forwarders',
+    featured: false,
+    updated: '2026-11-04T10:28:37Z',
+    summary: 'Custom Wii Menu forwarder channel WAD for VBoy Color GX (VBCG).',
+    detail: '',
+    platforms: ['Wii'],
+    lang: 'Python',
+    version: 'v1.0.1',
+    status: '',
+    repo: 'cmyksoda/vboy-color-gx-forwarder-channel',
+    url: 'https://github.com/cmyksoda/vboy-color-gx-forwarder-channel',
+    releaseUrl: 'https://github.com/cmyksoda/vboy-color-gx-forwarder-channel/releases/latest/',
+    img: './projects/fwd-vbcgx.png',
+    imgMode: 'channel',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'fwd-mgba',
+    title: 'mGBA GX Forwarder Channel',
+    group: 'forwarders',
+    groupLabel: 'Wii Forwarders',
+    featured: false,
+    updated: '2026-10-29T05:55:47Z',
+    summary: 'Custom Wii Menu forwarder channel WAD for mGBA GX (GBGX).',
+    detail: '',
+    platforms: ['Wii'],
+    lang: 'WAD',
+    version: 'v3.0.0',
+    status: '',
+    repo: 'cmyksoda/mgba-gx-forwarder-channel',
+    url: 'https://github.com/cmyksoda/mgba-gx-forwarder-channel',
+    releaseUrl: 'https://github.com/cmyksoda/mgba-gx-forwarder-channel/releases/latest/',
+    img: './projects/fwd-mgba.png',
+    imgMode: 'channel',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'fwd-zgx',
+    title: 'Z-GX Forwarder Channel',
+    group: 'forwarders',
+    groupLabel: 'Wii Forwarders',
+    featured: false,
+    updated: '2026-10-29T05:56:13Z',
+    summary: 'Custom Wii Menu forwarder channel WAD for Z-GX (ZGXA).',
+    detail: '',
+    platforms: ['Wii'],
+    lang: 'Python',
+    version: 'v2.0.0',
+    status: '',
+    repo: 'cmyksoda/z-gx-forwarder-channel',
+    url: 'https://github.com/cmyksoda/z-gx-forwarder-channel',
+    releaseUrl: 'https://github.com/cmyksoda/z-gx-forwarder-channel/releases/latest/',
+    img: './projects/fwd-zgx.png',
+    imgMode: 'channel',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'fwd-lsd',
+    title: 'LSD Dream Emulator Forwarder',
+    group: 'forwarders',
+    groupLabel: 'Wii Forwarders',
+    featured: false,
+    updated: '2026-11-04T10:28:55Z',
+    summary:
+      'Wii Menu forwarder channel for LSD Dream Emulator using WiiStation autoboot (LSDE).',
+    detail: '',
+    platforms: ['Wii'],
+    lang: 'Python',
+    version: 'v1.0.0',
+    status: '',
+    repo: 'cmyksoda/lsd-dream-emulator-forwarder',
+    url: 'https://github.com/cmyksoda/lsd-dream-emulator-forwarder',
+    releaseUrl: 'https://github.com/cmyksoda/lsd-dream-emulator-forwarder/releases/latest/',
+    img: './projects/fwd-lsd.png',
+    imgMode: 'channel',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'fwd-uhbc',
+    title: 'Upside Down HBC Forwarder',
+    group: 'forwarders',
+    groupLabel: 'Wii Forwarders',
+    featured: false,
+    updated: '2026-10-29T04:07:40Z',
+    summary: 'An upside-down Homebrew Channel forwarder for the Wii Menu (UHBC).',
+    detail: '',
+    platforms: ['Wii'],
+    lang: 'Python',
+    version: 'v1.0.1',
+    status: '',
+    repo: 'cmyksoda/hbc-upside-down',
+    url: 'https://github.com/cmyksoda/hbc-upside-down',
+    releaseUrl: 'https://github.com/cmyksoda/hbc-upside-down/releases/latest/',
+    img: './projects/fwd-uhbc.png',
+    imgMode: 'channel',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'godmodeu',
+    title: 'GodModeU',
+    group: 'other-homebrew',
+    groupLabel: 'Other console homebrew',
+    featured: false,
+    updated: '2026-12-03T20:38:55Z',
+    summary: 'Native Cafe OS port of GodModeWii for the Wii U (collab with quatric).',
+    detail:
+      'Collaboration with quatric bringing the GodMode9-style text-mode file manager natively ' +
+      'to Cafe OS on the Wii U.',
+    platforms: ['Wii U'],
+    lang: 'C',
+    version: 'v0.8.0',
+    status: 'Collab',
+    repo: 'quatric/GodModeU',
+    url: 'https://github.com/quatric/GodModeU',
+    releaseUrl: 'https://github.com/quatric/GodModeU/releases/latest/',
+    img: './projects/godmodeu-banner.png',
+    imgMode: 'banner',
+    author: 'quatric, cmyksoda',
+  },
+  {
+    id: 'smg-3ds',
+    title: 'SMG-3DS',
+    group: 'other-homebrew',
+    groupLabel: 'Other console homebrew',
+    featured: false,
+    updated: '2026-10-19T20:50:41Z',
+    summary: 'Archived native port experiment of Super Mario Galaxy to the New 3DS via Petari.',
+    detail:
+      'Unfinished native port experiment of Super Mario Galaxy to the New 3DS built on the ' +
+      'open-source Petari decompilation by the SMGCommunity.',
+    platforms: ['3DS'],
+    lang: 'C++',
+    version: 'v0.1.0',
+    status: 'Archived',
+    repo: 'cmyksoda/SMG-3DS',
+    url: 'https://github.com/cmyksoda/SMG-3DS',
+    releaseUrl: 'https://github.com/cmyksoda/SMG-3DS/releases/latest/',
+    img: './projects/smg-3ds.png',
+    imgMode: 'cutout',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'mindseeker',
+    title: 'Mindseeker English Patch',
+    group: 'patches',
+    groupLabel: 'Patches & ports',
+    featured: true,
+    updated: '2026-11-26T03:57:53Z',
+    summary:
+      "English translation patch for Mindseeker, Namco's 1989 Famicom psychic training game.",
+    detail: '',
+    platforms: ['NES'],
+    lang: 'Python',
+    version: 'v1.0',
+    status: '',
+    repo: 'cmyksoda/Mindseeker-ENG-Patch',
+    url: 'https://github.com/cmyksoda/Mindseeker-ENG-Patch',
+    releaseUrl: 'https://github.com/cmyksoda/Mindseeker-ENG-Patch/releases/latest/',
+    img: './projects/mindseeker.png',
+    imgMode: 'wide-dark',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'tingles-balloon-fight',
+    title: "Tingle's Balloon Fight DS English Patch",
+    group: 'patches',
+    groupLabel: 'Patches & ports',
+    featured: false,
+    updated: '2026-11-28T22:53:26Z',
+    summary:
+      "English translation patch for Nintendo's Japan-only Club Nintendo Balloon Fight remake " +
+      'on DS.',
+    detail: '',
+    platforms: ['DS'],
+    lang: 'Python',
+    version: 'v1.0',
+    status: '',
+    repo: 'cmyksoda/Tingles-Balloon-Fight-DS-ENG-Patch',
+    url: 'https://github.com/cmyksoda/Tingles-Balloon-Fight-DS-ENG-Patch',
+    releaseUrl: 'https://github.com/cmyksoda/Tingles-Balloon-Fight-DS-ENG-Patch/releases/latest/',
+    img: './projects/tingles-balloon-fight.png',
+    imgMode: 'screen',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'mother-1-2',
+    title: 'MOTHER 1+2 Ultimate Patch',
+    group: 'patches',
+    groupLabel: 'Patches & ports',
+    featured: true,
+    updated: '2026-12-02T09:28:14Z',
+    summary:
+      'Both MOTHER 1 and MOTHER 2 in English in one GBA patch, in two editions, with bug and ' +
+      'sound fixes.',
+    detail:
+      'Two editions for the Japan-only GBA cart: EarthBound (as Nintendo released it, with ' +
+      "EarthBound Beginnings and EarthBound's scripts and graphics) and MOTHER (Tomato's " +
+      'translation plus MaternalBound Redux with uncensored sprites). Also fixes game and ' +
+      "translation bugs and restores MOTHER 2 / EarthBound's sound with stereo mixing, a " +
+      'higher sample rate, and restored SNES music parts.',
+    platforms: ['GBA'],
+    lang: 'C',
+    version: '',
+    status: 'WIP',
+    repo: 'cmyksoda/Mother-1-2-Ultimate-Patch',
+    url: 'https://github.com/cmyksoda/Mother-1-2-Ultimate-Patch',
+    releaseUrl: '',
+    img: './projects/mother-1-2.png',
+    imgMode: 'square',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'skills-and-mods',
+    title: 'skills-and-mods',
+    group: 'misc',
+    groupLabel: 'Misc.',
+    featured: false,
+    updated: '2026-12-04T01:33:30Z',
+    summary:
+      'Public-domain agent skills for writing, design, and clean code, plus Claude Code mods.',
+    detail:
+      'Curated skills for prose review, graphic design, code formatting, and release ' +
+      'preparation alongside two Claude Code mods built for long sessions. Released into the ' +
+      'public domain (CC0).',
+    platforms: ['CLI'],
+    lang: 'Python',
+    version: '',
+    status: '',
+    repo: 'cmyksoda/skills-and-mods',
+    url: 'https://github.com/cmyksoda/skills-and-mods',
+    releaseUrl: '',
+    emoji: '🤖',
+    imgMode: 'emoji',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'fsatfetch',
+    title: 'fsatfetch',
+    group: 'misc',
+    groupLabel: 'Misc.',
+    featured: false,
+    updated: '2026-10-21T20:43:42Z',
+    summary:
+      'Tiny C utility that catches *fetch typos and displays a Steam Locomotive in the terminal.',
+    detail: '',
+    platforms: ['CLI', 'Linux'],
+    lang: 'C',
+    version: 'v1.1',
+    status: '',
+    repo: 'cmyksoda/fsatfetch',
+    url: 'https://github.com/cmyksoda/fsatfetch',
+    releaseUrl: 'https://github.com/cmyksoda/fsatfetch/releases/latest/',
+    img: './projects/fsatfetch.png',
+    imgMode: 'wide-dark',
+    author: 'cmyksoda',
+  },
+  {
+    id: 'shell-scripts',
+    title: 'Shell-Scripts',
+    group: 'misc',
+    groupLabel: 'Misc.',
+    featured: false,
+    updated: '2026-10-03T19:46:00Z',
+    summary: 'Collection of bash and ksh scripts for everyday shell tasks.',
+    detail: '',
+    platforms: ['CLI', 'Linux'],
+    lang: 'Shell',
+    version: '',
+    status: '',
+    repo: 'cmyksoda/Shell-Scripts',
+    url: 'https://github.com/cmyksoda/Shell-Scripts',
+    releaseUrl: '',
+    img: './projects/shell-scripts.svg',
+    imgMode: 'square',
+    author: 'cmyksoda',
   },
 ];
