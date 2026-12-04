@@ -1323,6 +1323,10 @@ img {
   color: var(--c);
 }
 
+.mode-fa .fa-satellite-dish {
+  color: var(--m);
+}
+
 .insp-thumb.mode-banner {
   width: 192px;
   height: 72px;
