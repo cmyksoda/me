@@ -294,9 +294,9 @@ export const PROJECTS: ProjectEntry[] = [
     updated: '2026-11-26T20:01:58Z',
     summary: 'Self-hosted LAN YouTube companion server for WiiMC-SS.',
     detail:
-      'Inspired by RiiTube, this LAN companion lets you search YouTube, prepare a complete ' +
-      'seekable copy on your home server, and watch it on the Wii. Saved videos stay on your ' +
-      'server to rewatch or delete anytime.',
+      "Built on RiiTube's concept, it lets you store a library of YouTube videos on your home " +
+      'server for playback on the Wii. Features include creator-provided captions, SponsorBlock ' +
+      'integration, and 4:3 video cropping.',
     platforms: ['Server', 'Wii'],
     lang: 'Python',
     version: 'v1.2.2',
