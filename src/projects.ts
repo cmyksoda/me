@@ -1028,11 +1028,12 @@ export const PROJECTS: ProjectEntry[] = [
       'Both MOTHER 1 and MOTHER 2 in English in one GBA patch, in two editions, with bug and ' +
       'sound fixes.',
     detail:
-      'Two editions for the Japan-only GBA cart: EarthBound (as Nintendo released it, with ' +
-      "EarthBound Beginnings and EarthBound's scripts and graphics) and MOTHER (Tomato's " +
-      'translation plus MaternalBound Redux with uncensored sprites). Also fixes game and ' +
-      "translation bugs and restores MOTHER 2 / EarthBound's sound with stereo mixing, a " +
-      'higher sample rate, and restored SNES music parts.',
+      'This patch comes in two editions. The EarthBound ' +
+      "edition matches Nintendo's English releases, with the scripts and graphics from " +
+      'EarthBound Beginnings and EarthBound. The MOTHER edition uses Tomato\'s translation and ' +
+      'MaternalBound Redux, with uncensored sprites. Both editions fix game and translation bugs ' +
+      "and restore MOTHER 2's sound, with stereo mixing, a higher sample rate and the SNES " +
+      'instruments the GBA cut.',
     platforms: ['GBA'],
     lang: 'C',
     version: '',
