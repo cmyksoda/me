@@ -1,11 +1,34 @@
 import './style.css';
 
-type FileEntry = { url: string; size: number; sha256: string };
-type Region = { code: string; label: string; menu: string; mym: FileEntry; csm: FileEntry };
-type Theme = {
-  name: string; shade: string; hex: string; version: string; author: string; regions: Region[]; special?: string
+type FileEntry = {
+  url: string;
+  size: number;
+  sha256: string
 };
-type Data = { themes: Theme[]; screens: string[]; piinkOriginals: (FileEntry & { name: string })[] };
+
+type Region = {
+  code: string;
+  label: string;
+  menu: string;
+  mym: FileEntry;
+  csm: FileEntry
+};
+
+type Theme = {
+  name: string;
+  shade: string;
+  hex: string;
+  version: string;
+  author: string;
+  regions: Region[];
+  special?: string
+};
+
+type Data = {
+  themes: Theme[];
+  screens: string[];
+  piinkOriginals: (FileEntry & { name: string })[]
+};
 
 const SCREEN_NAMES: Record<string, string> = {
   'menu': 'Wii Menu',

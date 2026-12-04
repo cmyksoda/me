@@ -84,6 +84,7 @@ export const WEBSITES: WebsiteLink[] = [
     plate: 'c',
     icon: 'fa-solid fa-droplet',
   },
+
   {
     name: 'Coaster Ranker',
     url: 'https://coasters.cmyksoda.cc/',
@@ -91,6 +92,7 @@ export const WEBSITES: WebsiteLink[] = [
     plate: 'm',
     icon: 'fa-solid fa-ranking-star',
   },
+
   {
     name: 'HRT Resources',
     url: 'https://hrt.cmyksoda.cc/',
@@ -107,11 +109,13 @@ export const WII_ROOMS: RoomLink[] = [
     iconKind: 'fa',
     faIcon: 'fa-solid fa-tv',
   },
+
   {
     label: 'Homebrew Channel',
     url: './wii-homebrew/',
     iconKind: 'hbc',
   },
+
   {
     label: 'Colorful Wii Menu Themes',
     url: './wii-themes/',
@@ -128,6 +132,7 @@ export const SOCIALS: SocialLink[] = [
     icon: 'fa-solid fa-book-open',
     plate: 'm',
   },
+
   {
     role: 'GitHub',
     value: 'github.com/cmyksoda',
@@ -135,6 +140,7 @@ export const SOCIALS: SocialLink[] = [
     icon: 'fa-brands fa-github',
     plate: 'y',
   },
+
   {
     role: 'Bandcamp',
     value: 'serifmusic.bandcamp.com',
@@ -142,6 +148,7 @@ export const SOCIALS: SocialLink[] = [
     icon: 'fa-brands fa-bandcamp',
     plate: 'c',
   },
+
   {
     role: 'Twitter',
     value: 'x.com/cmyksoda',
@@ -149,6 +156,7 @@ export const SOCIALS: SocialLink[] = [
     icon: 'fa-brands fa-twitter',
     plate: 'c',
   },
+
   {
     role: 'YouTube',
     value: 'youtube.com/@cmyksoda',
@@ -156,6 +164,7 @@ export const SOCIALS: SocialLink[] = [
     icon: 'fa-brands fa-youtube',
     plate: 'm',
   },
+
   {
     role: 'Ko-fi',
     value: 'ko-fi.com/cmyksoda',
@@ -200,6 +209,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'app',
     author: 'cmyksoda',
   },
+
   {
     id: 'viola',
     title: 'Viola',
@@ -223,6 +233,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'app',
     author: 'cmyksoda',
   },
+
   {
     id: 'nightlight',
     title: 'Nightlight',
@@ -247,6 +258,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'app',
     author: 'cmyksoda',
   },
+
   {
     id: 'ac-clock',
     title: 'Animal Crossing Desktop Clock Plasmoid',
@@ -270,6 +282,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'cutout',
     author: 'cmyksoda',
   },
+
   {
     id: 'riitube-at-home',
     title: 'RiiTube at Home',
@@ -294,6 +307,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'wide',
     author: 'cmyksoda',
   },
+
   {
     id: 'krillion-zen',
     title: 'Krillion - Zen Edition',
@@ -317,6 +331,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'contain',
     author: 'cmyksoda',
   },
+
   {
     id: 'bsx-station',
     title: 'bsx-station',
@@ -340,6 +355,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'fa',
     author: 'cmyksoda',
   },
+
   {
     id: 'wiijukebox',
     title: 'WiiJukebox',
@@ -360,6 +376,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'contain',
     author: 'cmyksoda',
   },
+
   {
     id: 'wiiradio-bridge',
     title: 'wiiradio-stream-bridge',
@@ -406,6 +423,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'vbcgx',
     title: 'VBoy Color GX',
@@ -430,6 +448,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'vectrexwii',
     title: 'VectrexWii',
@@ -453,6 +472,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'Aruskano, cmyksoda',
   },
+
   {
     id: 'miikit',
     title: 'MiiKit',
@@ -477,6 +497,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'contain',
     author: 'cmyksoda',
   },
+
   {
     id: 'miikit-demo',
     title: 'MiiKit Demo',
@@ -497,6 +518,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'bird-and-beans-gx',
     title: 'Bird & Beans GX',
@@ -520,6 +542,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'paper-airplane-chase-gx',
     title: 'Paper Airplane Chase GX',
@@ -542,6 +565,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'ascii-odyssey',
     title: 'ASCII Odyssey',
@@ -564,6 +588,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'wiicam',
     title: 'WiiCam',
@@ -587,6 +612,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'wiieas',
     title: 'WiiEAS',
@@ -610,6 +636,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'empty-slot-creator',
     title: 'Empty Slot Creator',
@@ -632,6 +659,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'bs-x-gx',
     title: 'BS-X GX',
@@ -656,6 +684,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'cutout',
     author: 'cmyksoda',
   },
+
   {
     id: 'tanka',
     title: 'Tanka',
@@ -676,6 +705,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'cmyksoda',
   },
+
   {
     id: 'godmodewii',
     title: 'GodModeWii',
@@ -698,6 +728,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'quatric, cmyksoda',
   },
+
   {
     id: 'netsurf-wii',
     title: 'NetSurf Wii',
@@ -745,6 +776,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'channel',
     author: 'cmyksoda',
   },
+
   {
     id: 'fwd-godmodewii',
     title: 'GodModeWii Forwarder Channel',
@@ -765,6 +797,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'channel',
     author: 'cmyksoda',
   },
+
   {
     id: 'fwd-vbcgx',
     title: 'VBoy Color GX Forwarder Channel',
@@ -785,6 +818,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'channel',
     author: 'cmyksoda',
   },
+
   {
     id: 'fwd-mgba',
     title: 'mGBA GX Forwarder Channel',
@@ -805,6 +839,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'channel',
     author: 'cmyksoda',
   },
+
   {
     id: 'fwd-zgx',
     title: 'Z-GX Forwarder Channel',
@@ -825,6 +860,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'channel',
     author: 'cmyksoda',
   },
+
   {
     id: 'fwd-lsd',
     title: 'LSD Dream Emulator Forwarder',
@@ -846,6 +882,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'channel',
     author: 'cmyksoda',
   },
+
   {
     id: 'fwd-uhbc',
     title: 'Upside Down HBC Forwarder',
@@ -889,6 +926,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'banner',
     author: 'quatric, cmyksoda',
   },
+
   {
     id: 'smg-3ds',
     title: 'SMG-3DS',
@@ -933,6 +971,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'wide-dark',
     author: 'cmyksoda',
   },
+
   {
     id: 'tingles-balloon-fight',
     title: "Tingle's Balloon Fight DS English Patch",
@@ -955,6 +994,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'screen',
     author: 'cmyksoda',
   },
+
   {
     id: 'mother-1-2',
     title: 'MOTHER 1+2 Ultimate Patch',
@@ -1007,6 +1047,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'emoji',
     author: 'cmyksoda',
   },
+
   {
     id: 'fsatfetch',
     title: 'fsatfetch',
@@ -1028,6 +1069,7 @@ export const PROJECTS: ProjectEntry[] = [
     imgMode: 'wide-dark',
     author: 'cmyksoda',
   },
+
   {
     id: 'shell-scripts',
     title: 'Shell-Scripts',
