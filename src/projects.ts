@@ -1025,8 +1025,7 @@ export const PROJECTS: ProjectEntry[] = [
     featured: true,
     updated: '2026-12-02T09:28:14Z',
     summary:
-      'Both MOTHER 1 and MOTHER 2 in English in one GBA patch, in two editions, with bug and ' +
-      'sound fixes.',
+      'Both MOTHER 1 and MOTHER 2 in English in one GBA patch, plus additional improvements.',
     detail:
       'This patch comes in two editions. The EarthBound ' +
       "edition matches Nintendo's English releases, with the scripts and graphics from " +
