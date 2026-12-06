@@ -192,16 +192,6 @@ export const GROUPS: CategoryGroup[] = [
   { id: 'misc', label: 'Misc.' },
 ];
 
-export const FEATURED_ORDER: string[] = [
-  'am2r-gx',
-  'godmodewii',
-  'vbcgx',
-  'nightlight',
-  'viola',
-  'miikit',
-  'mother-1-2',
-];
-
 export const PROJECTS: ProjectEntry[] = [
   {
     id: 'savepoint',

@@ -1,5 +1,4 @@
 import {
-  FEATURED_ORDER,
   GROUPS,
   PROJECTS,
   SOCIALS,
@@ -245,15 +244,8 @@ function init(): void {
   const itemsSorted = [...PROJECTS].sort((a, b) =>
     a.title.toLowerCase().localeCompare(b.title.toLowerCase()),
   );
-  const featuredRank = new Map(FEATURED_ORDER.map((id, i) => [id, i]));
   const byId = new Map(itemsSorted.map((item) => [item.id, item]));
-  const featuredItems = itemsSorted
-    .filter((item) => item.featured)
-    .sort((a, b) => {
-      const ra = featuredRank.get(a.id) ?? Number.MAX_SAFE_INTEGER;
-      const rb = featuredRank.get(b.id) ?? Number.MAX_SAFE_INTEGER;
-      return ra !== rb ? ra - rb : a.title.toLowerCase().localeCompare(b.title.toLowerCase());
-    });
+  const featuredItems = itemsSorted.filter((item) => item.featured);
   const initialId = featuredItems[0]?.id ?? itemsSorted[0].id;
 
   const groupCounts: Record<string, number> = {
@@ -320,12 +312,7 @@ function init(): void {
 
   const rows = itemsSorted.map((item) => buildRow(item, item.id === initialId));
   const byAzOrder = [...rows];
-  const byFeaturedOrder = [...rows].sort((a, b) => {
-    const ra = featuredRank.get(a.dataset.id ?? '') ?? Number.MAX_SAFE_INTEGER;
-    const rb = featuredRank.get(b.dataset.id ?? '') ?? Number.MAX_SAFE_INTEGER;
-    return ra !== rb ? ra - rb : (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '');
-  });
-  listEl.append(...byFeaturedOrder);
+  listEl.append(...rows);
 
   const railBtns = [...railList.querySelectorAll<HTMLButtonElement>('.rail-btn')];
 
@@ -371,9 +358,7 @@ function init(): void {
         ? [...byAzOrder].sort((a, b) =>
             (b.dataset.updated ?? '').localeCompare(a.dataset.updated ?? ''),
           )
-        : activeGroup === 'featured'
-          ? byFeaturedOrder
-          : byAzOrder;
+        : byAzOrder;
 
     for (const row of ordered) {
       listEl.appendChild(row);
