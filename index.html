@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,8 +7,8 @@
       name="description"
       content="cmyksoda's corner of the internet. projects, music, and things made for fun."
     />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#14151b" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:title" content="cmyksoda's website" />
     <meta property="og:description" content="projects, music, and things made for fun." />
@@ -19,19 +19,6 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 
     <title>cmyksoda's site</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
 
     <script type="application/ld+json">
       {
@@ -67,182 +54,215 @@
     <script>
       try {
         var savedTheme = localStorage.getItem('cmyksoda-theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') {
-          document.documentElement.dataset.theme = savedTheme;
-          var themeMeta = document.querySelector('meta[name="theme-color"]');
-          if (themeMeta) {
-            themeMeta.content = savedTheme === 'light' ? '#ffffff' : '#14151b';
-          }
+        var theme =
+          savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.content = theme === 'dark' ? '#14151b' : '#ffffff';
         }
       } catch (e) {}
     </script>
 
-    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/home.css" />
   </head>
 
   <body>
-    <a class="skip" href="#index-list">Skip to projects</a>
-
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand-block">
-          <div class="avatar-wrap">
-            <img
-              src="./avatar.png"
-              alt="colorful modified image of an illustration of windows 95-tan, artist unknown."
-              width="48"
-              height="48"
-              fetchpriority="high"
-            />
-          </div>
-          <div class="brand-text">
-            <div class="brand-row">
-              <h1>cmyksoda</h1>
+    <div class="site-shell">
+      <main>
+        <section class="profile" aria-labelledby="profile-name">
+          <div class="avatar-scene">
+            <span class="sparkle sparkle-pink" aria-hidden="true">✦</span>
+            <span class="sparkle sparkle-cyan" aria-hidden="true">✧</span>
+            <span class="little-dot" aria-hidden="true"></span>
+            <div class="avatar-frame">
+              <img
+                class="avatar"
+                src="./avatar.png"
+                width="120"
+                height="120"
+                alt="colorful modified image of an illustration of windows 95-tan, artist unknown."
+                fetchpriority="high"
+              />
             </div>
-            <p><span data-nosnippet>just a girl using the computer for&nbsp;fun&nbsp;:)</span></p>
+            <span class="hello-sticker">
+              hi, i'm jaxi!
+              <svg
+                class="drawn-heart hello-heart"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M10 17.2C8 15.6 2.4 11.3 2.2 7.1C2 3.4 6.9 1.5 10 5.7C13.1 1.5 18 3.4 17.8 7.1C17.6 11.3 12 15.6 10 17.2Z"
+                />
+              </svg>
+            </span>
           </div>
-        </div>
 
-        <nav class="sites-nav" id="sitesNav" aria-label="Websites"></nav>
+          <h1 id="profile-name">
+            cmyk<span>soda</span><span class="name-dot" aria-hidden="true">.</span>
+          </h1>
+          <p class="profile-bio">
+            <span data-nosnippet>
+              just a girl using the computer for fun <span class="smiley">:)</span>
+            </span>
+          </p>
 
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch color theme">
-          <i class="fa-solid fa-sun" id="themeIcon" aria-hidden="true"></i>
-          <span id="themeLabel">Light</span>
-        </button>
-      </div>
-    </header>
+          <nav class="social-links" aria-label="links">
+            <a href="https://blog.cmyksoda.cc/" target="_blank" rel="noopener noreferrer">
+              <svg
+                class="social-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-2H4z" />
+                <path d="M13 7.5a3 3 0 0 1 3-3h5V19h-4a4 4 0 0 0-4 2" />
+                <path d="M7 8h3M7 11h3M16 8h2M16 11h2" />
+              </svg>
+              <span class="social-label">blog</span>
+              <svg
+                class="social-arrow"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 9 9 3M4.25 3H9v4.75" />
+              </svg>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
 
-    <section class="cmdbar" aria-label="Filter projects">
-      <div class="cmdbar-inner">
-        <div class="ctrl">
-          <label class="ctrl-label" for="searchInput">
-            <span>Search</span>
-            <span class="kbd-hint">Press /</span>
-          </label>
-          <div class="search-box">
-            <input
-              class="input-field"
-              id="searchInput"
-              type="search"
-              placeholder="Filter projects, platforms, repos..."
+            <a href="./projects/">
+              <svg
+                class="social-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 6.5a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                />
+              </svg>
+              <span class="social-label">projects</span>
+              <svg
+                class="social-arrow"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 9 9 3M4.25 3H9v4.75" />
+              </svg>
+            </a>
+
+            <a href="mailto:jaxi@cmyksoda.cc">
+              <svg
+                class="social-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3.5 7 8.5 6 8.5-6" />
+              </svg>
+              <span class="social-label">email</span>
+              <svg
+                class="social-arrow"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 9 9 3M4.25 3H9v4.75" />
+              </svg>
+            </a>
+          </nav>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a
+          class="footer-source"
+          href="https://github.com/cmyksoda/me"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          source<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg
+            class="moon-icon"
+            viewBox="0.2 -0.45 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+            <path d="M17 3v4m-2-2h4" />
+          </svg>
+          <svg
+            class="sun-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
             />
-            <button
-              type="button"
-              class="clear-x"
-              id="clearSearch"
-              aria-label="Clear search"
-              hidden
-            >
-              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
+          </svg>
+        </button>
 
-        <div class="ctrl">
-          <label class="ctrl-label" for="platSelect"><span>Platform</span></label>
-          <div class="select-wrap">
-            <select class="select-field" id="platSelect">
-              <option value="all">All platforms</option>
-            </select>
-            <i class="fa-solid fa-chevron-down select-arrow" aria-hidden="true"></i>
-          </div>
-        </div>
+        <a
+          class="footer-license footer-source"
+          href="https://www.gnu.org/licenses/agpl-3.0.en.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          agplv3<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </footer>
+    </div>
 
-        <div class="ctrl">
-          <span class="ctrl-label">Sort</span>
-          <div class="seg-group" role="group" aria-label="Sort projects">
-            <button type="button" class="seg-btn" data-sort="az" aria-pressed="true">
-              <i class="fa-solid fa-arrow-down-a-z" aria-hidden="true"></i>
-              <span>A-Z</span>
-            </button>
-            <button type="button" class="seg-btn" data-sort="updated" aria-pressed="false">
-              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
-              <span>Last updated</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="match-status" id="matchCount" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <main class="workspace" data-nosnippet>
-      <aside class="rail" aria-label="Categories">
-        <div class="rail-list" id="railList" role="group" aria-label="Filter by category"></div>
-        <div class="rail-extra">
-          <p class="rail-extra-label">Interactive rooms</p>
-          <div class="rail-rooms-list" id="railRooms"></div>
-        </div>
-      </aside>
-
-      <section class="index-pane" aria-label="Projects index">
-        <ul class="index-list" id="index-list" data-scoped="false"></ul>
-        <div class="empty-box" id="emptyBox" hidden>
-          <p>No projects match that filter.</p>
-          <button type="button" class="btn-outline" id="resetAll">Reset filters</button>
-        </div>
-        <noscript>
-          <div class="empty-box">
-            <p>
-              JavaScript is off, so the interactive workbench is hidden. You can browse all of my
-              repositories on
-              <a href="https://github.com/cmyksoda">GitHub</a>.
-            </p>
-          </div>
-        </noscript>
-      </section>
-
-      <aside class="inspector" id="inspector" aria-label="Project details"></aside>
-    </main>
-
-    <dialog class="insp-dialog" id="inspDialog" aria-label="Project details">
-      <div class="dialog-top">
-        <button type="button" class="dialog-close" id="dialogClose">Close</button>
-      </div>
-      <div class="dialog-body" id="dialogBody"></div>
-    </dialog>
-
-    <footer class="footer-band">
-      <div>
-        <h2>Hi, I'm Jaxi!</h2>
-        <p>
-          I make Wii homebrew, self-hosted tools, Android apps, game patches, and the occasional
-          side project. My live websites are linked up top, and everything in the workbench above
-          lives open source on GitHub.
-        </p>
-        <div class="about-links">
-          <a
-            href="https://github.com/cmyksoda/cmyksoda/blob/main/AI_USAGE.md"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            AI usage statement
-          </a>
-        </div>
-      </div>
-
-      <div class="socials">
-        <h2>Socials</h2>
-        <ul class="links-grid" id="socialsGrid"></ul>
-      </div>
-
-      <div class="copy-line">
-        <span class="cmyk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <nav class="footer-meta-links" aria-label="Source and license">
-          <a href="https://github.com/cmyksoda/me" target="_blank" rel="noopener noreferrer">
-            Source
-          </a>
-          <a
-            href="https://www.gnu.org/licenses/agpl-3.0.en.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            AGPLv3
-          </a>
-        </nav>
-      </div>
-    </footer>
-
-    <script type="module" src="./src/main.ts"></script>
+    <script type="module" src="./src/home.ts"></script>
   </body>
 </html>

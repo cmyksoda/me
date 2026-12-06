@@ -8,8 +8,7 @@ import {
   type ImgMode,
   type ProjectEntry,
 } from './projects';
-
-const THEME_KEY = 'cmyksoda-theme';
+import { bindThemeToggle } from './theme';
 
 // Drawn on the fa-tv proportions (5:4, frame stroke 1/8 of the height) so it matches the Wii Menu icon
 const HBC_ICON_SVG =
@@ -220,7 +219,6 @@ function buildRow(item: ProjectEntry, selected: boolean): HTMLLIElement {
 }
 
 function init(): void {
-  const root = document.documentElement;
   const sitesNav = document.getElementById('sitesNav')!;
   const railList = document.getElementById('railList')!;
   const railRooms = document.getElementById('railRooms')!;
@@ -228,7 +226,6 @@ function init(): void {
   const themeBtn = document.getElementById('themeToggle') as HTMLButtonElement;
   const themeLabel = document.getElementById('themeLabel')!;
   const themeIcon = document.getElementById('themeIcon')!;
-  const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 
   const searchEl = document.getElementById('searchInput') as HTMLInputElement;
   const clearEl = document.getElementById('clearSearch') as HTMLButtonElement;
@@ -319,24 +316,12 @@ function init(): void {
 
   const railBtns = [...railList.querySelectorAll<HTMLButtonElement>('.rail-btn')];
 
-  function syncTheme(): void {
-    const isLight = root.dataset.theme === 'light';
+  bindThemeToggle(themeBtn, (theme) => {
+    const isLight = theme === 'light';
     themeLabel.textContent = isLight ? 'Dark' : 'Light';
     themeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-    if (themeColorMeta) {
-      themeColorMeta.content = isLight ? '#ffffff' : '#14151b';
-    }
-  }
-
-  syncTheme();
-
-  themeBtn.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {}
-    syncTheme();
+    themeBtn.setAttribute('aria-pressed', String(!isLight));
+    themeBtn.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} theme`);
   });
 
   let activeGroup: GroupId = 'featured';

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="cmyksoda's project catalog: apps, Wii homebrew, forwarder channels, game patches, and tools."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <meta property="og:title" content="Projects · cmyksoda" />
+    <meta
+      property="og:description"
+      content="cmyksoda's project catalog: apps, Wii homebrew, forwarder channels, game patches, and tools."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" href="../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+    <title>Projects · cmyksoda</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('cmyksoda-theme');
+        var theme =
+          savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.content = theme === 'dark' ? '#14151b' : '#ffffff';
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="../src/projects.css" />
+  </head>
+
+  <body>
+    <a class="skip" href="#index-list">Skip to projects</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-block">
+          <a class="brand-link" href="../">
+            <div class="avatar-wrap">
+              <img
+                src="../avatar.png"
+                alt="colorful modified image of an illustration of windows 95-tan, artist unknown."
+                width="48"
+                height="48"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="brand-text">
+              <div class="brand-row">
+                <h1>cmyksoda</h1>
+              </div>
+              <p>Project catalog</p>
+            </div>
+          </a>
+        </div>
+
+        <nav class="sites-nav" id="sitesNav" aria-label="Websites"></nav>
+
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch color theme">
+          <i class="fa-solid fa-sun" id="themeIcon" aria-hidden="true"></i>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="cmdbar" aria-label="Filter projects">
+      <div class="cmdbar-inner">
+        <div class="ctrl">
+          <label class="ctrl-label" for="searchInput">
+            <span>Search</span>
+            <span class="kbd-hint">Press /</span>
+          </label>
+          <div class="search-box">
+            <input
+              class="input-field"
+              id="searchInput"
+              type="search"
+              placeholder="Filter projects, platforms, repos..."
+            />
+            <button
+              type="button"
+              class="clear-x"
+              id="clearSearch"
+              aria-label="Clear search"
+              hidden
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <label class="ctrl-label" for="platSelect"><span>Platform</span></label>
+          <div class="select-wrap">
+            <select class="select-field" id="platSelect">
+              <option value="all">All platforms</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-arrow" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <span class="ctrl-label">Sort</span>
+          <div class="seg-group" role="group" aria-label="Sort projects">
+            <button type="button" class="seg-btn" data-sort="az" aria-pressed="true">
+              <i class="fa-solid fa-arrow-down-a-z" aria-hidden="true"></i>
+              <span>A-Z</span>
+            </button>
+            <button type="button" class="seg-btn" data-sort="updated" aria-pressed="false">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+              <span>Last updated</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="match-status" id="matchCount" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <main class="workspace" data-nosnippet>
+      <aside class="rail" aria-label="Categories">
+        <div class="rail-list" id="railList" role="group" aria-label="Filter by category"></div>
+        <div class="rail-extra">
+          <p class="rail-extra-label">Interactive rooms</p>
+          <div class="rail-rooms-list" id="railRooms"></div>
+        </div>
+      </aside>
+
+      <section class="index-pane" aria-label="Projects index">
+        <ul class="index-list" id="index-list" data-scoped="false"></ul>
+        <div class="empty-box" id="emptyBox" hidden>
+          <p>No projects match that filter.</p>
+          <button type="button" class="btn-outline" id="resetAll">Reset filters</button>
+        </div>
+        <noscript>
+          <div class="empty-box">
+            <p>
+              JavaScript is off, so the interactive catalog is hidden. You can browse all of my
+              repositories on
+              <a href="https://github.com/cmyksoda">GitHub</a>.
+            </p>
+          </div>
+        </noscript>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-label="Project details"></aside>
+    </main>
+
+    <dialog class="insp-dialog" id="inspDialog" aria-label="Project details">
+      <div class="dialog-top">
+        <button type="button" class="dialog-close" id="dialogClose">Close</button>
+      </div>
+      <div class="dialog-body" id="dialogBody"></div>
+    </dialog>
+
+    <footer class="footer-band">
+      <div>
+        <h2>Hi, I'm Jaxi!</h2>
+        <p>
+          I make Wii homebrew, self-hosted tools, Android apps, game patches, and the occasional
+          side project. My live websites are linked up top, and everything in the catalog above
+          lives open source on GitHub.
+        </p>
+        <div class="about-links">
+          <a
+            href="https://github.com/cmyksoda/cmyksoda/blob/main/AI_USAGE.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            AI usage statement
+          </a>
+        </div>
+      </div>
+
+      <div class="socials">
+        <h2>Socials</h2>
+        <ul class="links-grid" id="socialsGrid"></ul>
+      </div>
+
+      <div class="copy-line">
+        <span class="cmyk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <nav class="footer-meta-links" aria-label="Source and license">
+          <a href="https://github.com/cmyksoda/me" target="_blank" rel="noopener noreferrer">
+            Source
+          </a>
+          <a
+            href="https://www.gnu.org/licenses/agpl-3.0.en.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            AGPLv3
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../src/projects-page.ts"></script>
+  </body>
+</html>

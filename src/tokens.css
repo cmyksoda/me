@@ -1,0 +1,78 @@
+@import '@fontsource-variable/outfit';
+
+:root,
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --well: #fafafd;
+  --hover: #efeff6;
+  --line: #ececf0;
+  --line-strong: #d8d8e4;
+  --ink: #303139;
+  --muted: #6e6e7b;
+  --faint: #9b9ba7;
+
+  --c: #00cddb;
+  --c-text: #087c89;
+  --c-hover: #06636e;
+  --c-soft: rgba(0, 205, 219, 0.15);
+  --c-line: rgba(0, 205, 219, 0.5);
+
+  --m: #fa338e;
+  --m-text: #c92170;
+  --m-hover: #e0227b;
+  --m-soft: rgba(250, 51, 142, 0.12);
+  --m-line: rgba(250, 51, 142, 0.42);
+  --m-ink: #ffffff;
+
+  --y: #f2c929;
+  --y-text: #856000;
+  --y-soft: rgba(242, 201, 41, 0.28);
+  --y-line: rgba(230, 186, 16, 0.6);
+
+  --k: #303139;
+  --sel-bg: #ffb9da;
+  --sel-ink: #322037;
+  --backdrop: rgba(48, 49, 57, 0.35);
+
+  --font-ui: 'Outfit Variable', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #14151b;
+  --surface: #1d1e27;
+  --well: #22232d;
+  --hover: #272835;
+  --line: #30303c;
+  --line-strong: #46495c;
+  --ink: #f0edf5;
+  --muted: #aca8bc;
+  --faint: #858296;
+
+  --c: #28ddea;
+  --c-text: #61d8e3;
+  --c-hover: #7ce6ef;
+  --c-soft: rgba(40, 221, 234, 0.13);
+  --c-line: rgba(40, 221, 234, 0.36);
+
+  --m: #ff5dab;
+  --m-text: #ff80bb;
+  --m-hover: #ff78b8;
+  --m-soft: rgba(255, 93, 171, 0.14);
+  --m-line: rgba(255, 93, 171, 0.38);
+  --m-ink: #14151b;
+
+  --y: #f3d76c;
+  --y-text: #f3d76c;
+  --y-soft: rgba(243, 215, 108, 0.14);
+  --y-line: rgba(243, 215, 108, 0.36);
+
+  --k: #f0edf5;
+  --sel-bg: #ff5dab;
+  --sel-ink: #14151b;
+  --backdrop: rgba(10, 11, 16, 0.74);
+
+  color-scheme: dark;
+}
