@@ -371,7 +371,7 @@ h1 > span:first-child {
 
 [data-theme='dark'] .sun-icon {
   display: block;
-  color: var(--y);
+  color: var(--ink);
 }
 
 .sr-only {

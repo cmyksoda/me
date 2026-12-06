@@ -1,4 +1,5 @@
 import {
+  FEATURED_ORDER,
   GROUPS,
   PROJECTS,
   SOCIALS,
@@ -114,8 +115,9 @@ function renderInspector(item: ProjectEntry): string {
         '<i class="fa-brands fa-github" aria-hidden="true"></i>View source on GitHub</a>',
     );
   } else if (!item.repo) {
+    const extAttrs = isExternalUrl(item.url) ? ' target="_blank" rel="noopener noreferrer"' : '';
     actions.push(
-      `<a class="btn-accent" href="${escHtml(item.url)}">` +
+      `<a class="btn-accent" href="${escHtml(item.url)}"${extAttrs}>` +
         '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Open the page</a>',
     );
   } else {
@@ -244,8 +246,15 @@ function init(): void {
   const itemsSorted = [...PROJECTS].sort((a, b) =>
     a.title.toLowerCase().localeCompare(b.title.toLowerCase()),
   );
+  const featuredRank = new Map(FEATURED_ORDER.map((id, i) => [id, i]));
   const byId = new Map(itemsSorted.map((item) => [item.id, item]));
-  const featuredItems = itemsSorted.filter((item) => item.featured);
+  const featuredItems = itemsSorted
+    .filter((item) => item.featured)
+    .sort((a, b) => {
+      const ra = featuredRank.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+      const rb = featuredRank.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+      return ra !== rb ? ra - rb : a.title.toLowerCase().localeCompare(b.title.toLowerCase());
+    });
   const initialId = featuredItems[0]?.id ?? itemsSorted[0].id;
 
   const groupCounts: Record<string, number> = {
@@ -312,7 +321,12 @@ function init(): void {
 
   const rows = itemsSorted.map((item) => buildRow(item, item.id === initialId));
   const byAzOrder = [...rows];
-  listEl.append(...rows);
+  const byFeaturedOrder = [...rows].sort((a, b) => {
+    const ra = featuredRank.get(a.dataset.id ?? '') ?? Number.MAX_SAFE_INTEGER;
+    const rb = featuredRank.get(b.dataset.id ?? '') ?? Number.MAX_SAFE_INTEGER;
+    return ra !== rb ? ra - rb : (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '');
+  });
+  listEl.append(...byFeaturedOrder);
 
   const railBtns = [...railList.querySelectorAll<HTMLButtonElement>('.rail-btn')];
 
@@ -359,7 +373,9 @@ function init(): void {
         ? [...byAzOrder].sort((a, b) =>
             (b.dataset.updated ?? '').localeCompare(a.dataset.updated ?? ''),
           )
-        : byAzOrder;
+        : activeGroup === 'featured'
+          ? byFeaturedOrder
+          : byAzOrder;
 
     for (const row of ordered) {
       listEl.appendChild(row);

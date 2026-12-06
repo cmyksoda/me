@@ -360,7 +360,7 @@ img {
 }
 
 :root[data-theme='dark'] .theme-btn .fa-sun {
-  color: var(--y);
+  color: var(--ink);
 }
 
 .theme-btn:hover {
