@@ -595,7 +595,7 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'ASCII Odyssey',
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
-    featured: false,
+    featured: true,
     updated: '2026-11-12T00:29:01Z',
     summary: 'Generative tracker music and ASCII light shows on the Nintendo Wii.',
     detail:
