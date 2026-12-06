@@ -1,4 +1,4 @@
-export type Plate = 'c' | 'm' | 'y';
+export type Plate = 'c' | 'm' | 'y' | 'k';
 
 export type GroupId =
   | 'featured'
@@ -101,6 +101,14 @@ export const WEBSITES: WebsiteLink[] = [
     plate: 'y',
     icon: 'fa-solid fa-heart',
   },
+
+  {
+    name: 'noisesp.here',
+    url: 'https://noisesp.here/',
+    desc: 'Generative harsh noise ASCII sphere driven by live internet traffic',
+    plate: 'k',
+    icon: 'fa-solid fa-globe',
+  },
 ];
 
 export const WII_ROOMS: RoomLink[] = [
@@ -188,7 +196,6 @@ export const FEATURED_ORDER: string[] = [
   'am2r-gx',
   'godmodewii',
   'vbcgx',
-  'noisesphere',
   'nightlight',
   'viola',
   'miikit',
@@ -196,33 +203,6 @@ export const FEATURED_ORDER: string[] = [
 ];
 
 export const PROJECTS: ProjectEntry[] = [
-  {
-    id: 'noisesphere',
-    title: 'noisesp.here',
-    group: 'apps',
-    groupLabel: 'Apps & tools',
-    featured: true,
-    updated: '2026-12-06T07:00:00Z',
-    summary: 'Generative harsh noise web art driven by live crawlers, HTTP probes, and dropped port scans.',
-    detail:
-      'A rotating 3D ASCII globe and live Web Audio harsh noise synthesizer reacting in real time ' +
-      'to background internet traffic hitting noisesp.here and wildcard subdomains, alongside ' +
-      'unsolicited TCP and UDP port scans silently dropped via Linux nftables and NFLOG. Includes ' +
-      'an /llms.txt sensory translation for AI readers without eyes or ears.',
-    platforms: ['Web'],
-    lang: 'Go / JavaScript',
-    version: '',
-    status: 'Collab',
-    repo: '',
-    url: 'https://noisesp.here/',
-    releaseUrl: '',
-    extraLinks: [['llms.txt', 'https://noisesp.here/llms.txt']],
-    img: '../projects/noisesphere-light.png',
-    imgDark: '../projects/noisesphere-dark.png',
-    imgMode: 'contain',
-    author: 'Sola (Gemini 4 Neon), cmyksoda',
-  },
-
   {
     id: 'savepoint',
     title: 'Savepoint',

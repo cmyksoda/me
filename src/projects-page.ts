@@ -227,7 +227,6 @@ function init(): void {
   const socialsGrid = document.getElementById('socialsGrid')!;
   const themeBtn = document.getElementById('themeToggle') as HTMLButtonElement;
   const themeLabel = document.getElementById('themeLabel')!;
-  const themeIcon = document.getElementById('themeIcon')!;
 
   const searchEl = document.getElementById('searchInput') as HTMLInputElement;
   const clearEl = document.getElementById('clearSearch') as HTMLButtonElement;
@@ -333,7 +332,6 @@ function init(): void {
   bindThemeToggle(themeBtn, (theme) => {
     const isLight = theme === 'light';
     themeLabel.textContent = isLight ? 'Dark' : 'Light';
-    themeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
     themeBtn.setAttribute('aria-pressed', String(!isLight));
     themeBtn.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} theme`);
   });
