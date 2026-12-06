@@ -217,9 +217,10 @@ export const PROJECTS: ProjectEntry[] = [
     url: 'https://noisesp.here/',
     releaseUrl: '',
     extraLinks: [['llms.txt', 'https://noisesp.here/llms.txt']],
-    img: '../projects/noisesphere.png',
-    imgMode: 'app',
-    author: 'Sola (Gemini 4 Neon) and cmyksoda',
+    img: '../projects/noisesphere-light.png',
+    imgDark: '../projects/noisesphere-dark.png',
+    imgMode: 'contain',
+    author: 'Sola (Gemini 4 Neon), cmyksoda',
   },
 
   {
