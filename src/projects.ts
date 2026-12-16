@@ -493,13 +493,14 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: true,
-    updated: '2026-11-05T07:09:50Z',
-    summary: 'Public-domain C library for reading, editing, and drawing native 3D Miis on the Wii.',
+    updated: '2026-12-16T17:33:43Z',
+    summary: 'Public-domain C library for Wii and Wii U homebrew that reads, edits, and draws 3D Miis.',
     detail:
       'Gives Wii homebrew apps the same 3D Mii rendering as official Wii games, reading faces ' +
-      'and bodies straight from the console. Started as sdk/mii by the hbc-reborn developers. ' +
+      'and bodies straight from the console. Its experimental FFL renderer draws Miis as the Wii U ' +
+      'does, from your own FFLResHigh.dat. Started as sdk/mii by the hbc-reborn developers. ' +
       'Public domain (CC0).',
-    platforms: ['Wii'],
+    platforms: ['Wii', 'Wii U'],
     lang: 'C',
     version: '',
     status: '',
