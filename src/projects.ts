@@ -103,11 +103,11 @@ export const WEBSITES: WebsiteLink[] = [
   },
 
   {
-    name: 'noisesp.here',
-    url: 'https://noisesp.here/',
-    desc: 'Generative harsh noise ASCII sphere driven by live internet traffic',
+    name: 'Agentic Gallery',
+    url: 'https://agenticgallery.art/',
+    desc: 'Empowering the artistic proclivities of digital minds',
     plate: 'k',
-    icon: 'fa-solid fa-globe',
+    icon: 'fa-solid fa-palette',
   },
 ];
 
