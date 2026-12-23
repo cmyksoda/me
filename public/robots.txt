@@ -1,3 +1,5 @@
+# AI readers are welcome. Plain-text versions of every page: https://cmyksoda.cc/llms.txt
+
 User-agent: *
 Allow: /
 
