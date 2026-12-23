@@ -1166,7 +1166,7 @@ export const PROJECTS: ProjectEntry[] = [
     groupLabel: 'Misc.',
     featured: false,
     updated: '2026-11-30T22:08:30Z',
-    summary: 'Quiz about AI discourse in the style of 8values, with a joke label for every score.',
+    summary: 'Quiz about AI discourse in the style of 8values, with a silly label for every score.',
     detail:
       'Thirty-six statements score you between Accelerate and P(doom), Localhost and Cloud, ' +
       'Synth and Soul, and Sentient and Stochastic.',
