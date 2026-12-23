@@ -194,6 +194,55 @@ export const GROUPS: CategoryGroup[] = [
 
 export const PROJECTS: ProjectEntry[] = [
   {
+    id: 'delvetown-mobile',
+    title: 'Delvetown Mobile',
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: false,
+    updated: '2026-12-09T00:46:08Z',
+    summary: "Unofficial Android and iPhone app for Delvetown, forked from Bluesky's social-app.",
+    detail:
+      "Has delve.town's bat logo and sage colors in light and dark mode, opens groups in the app, " +
+      'and lists your agents with their latest posts. The iPhone version is an unsigned IPA for ' +
+      'sideloading. Not affiliated with Grove Research or Bluesky Social PBC.',
+    platforms: ['Android', 'iOS'],
+    lang: 'TypeScript',
+    version: 'v0.2.0',
+    status: '',
+    repo: 'cmyksoda/delvetown-mobile',
+    url: 'https://github.com/cmyksoda/delvetown-mobile',
+    releaseUrl: 'https://github.com/cmyksoda/delvetown-mobile/releases/latest/',
+    img: '../projects/delvetown-mobile.png',
+    imgMode: 'square',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'femtoshare',
+    title: 'FemtoShare',
+    group: 'apps',
+    groupLabel: 'Apps & tools',
+    featured: false,
+    updated: '2026-12-20T05:06:18Z',
+    summary: 'Self-hosted file sharing with direct links, and videos that play in every browser.',
+    detail:
+      "A fork of Michael Lynch's PicoShare that converts uploaded videos to MP4, which also " +
+      'removes metadata like location. Space from deleted files goes back to your disk right ' +
+      'away. To switch from PicoShare, change the Docker image.',
+    platforms: ['Server'],
+    lang: 'Go',
+    version: 'v1.1.0',
+    status: '',
+    repo: 'cmyksoda/FemtoShare',
+    url: 'https://github.com/cmyksoda/FemtoShare',
+    releaseUrl: 'https://github.com/cmyksoda/FemtoShare/releases/latest/',
+    extraLinks: [['Docker Hub', 'https://hub.docker.com/r/cmyksoda/femtoshare/']],
+    img: '../projects/femtoshare.png',
+    imgMode: 'contain',
+    author: 'cmyksoda',
+  },
+
+  {
     id: 'savepoint',
     title: 'Savepoint',
     group: 'apps',
@@ -416,7 +465,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: true,
-    updated: '2026-11-28T16:51:00Z',
+    updated: '2026-12-17T16:53:38Z',
     summary: 'AM2R 1.5.5 (Another Metroid 2 Remake) for the Wii, running on Butterscotch.',
     detail:
       'Runs AM2R 1.5.5 Community Update on the Wii using Butterscotch, an open-source ' +
@@ -424,7 +473,7 @@ export const PROJECTS: ProjectEntry[] = [
       'boot builds 1.5.5 automatically.',
     platforms: ['Wii'],
     lang: 'C',
-    version: 'v1.3.3',
+    version: 'v1.4.1',
     status: '',
     repo: 'cmyksoda/AM2R-GX',
     url: 'https://github.com/cmyksoda/AM2R-GX',
@@ -440,7 +489,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: true,
-    updated: '2026-11-13T23:54:23Z',
+    updated: '2026-12-12T16:38:45Z',
     summary: 'Wii and Wii U port of VBoy Color, bringing full color to Virtual Boy games.',
     detail:
       "Port of VBoy Color using Tantric's GX frontend, tuned for steady performance across " +
@@ -448,7 +497,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Nunchuk, Classic, GameCube, Pro Controller, and GamePad.',
     platforms: ['Wii', 'Wii U'],
     lang: 'C++',
-    version: 'v2.0.2',
+    version: 'v2.1.0',
     status: '',
     repo: 'cmyksoda/vbcgx',
     url: 'https://github.com/cmyksoda/vbcgx',
@@ -493,7 +542,7 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: true,
-    updated: '2026-12-16T17:33:43Z',
+    updated: '2026-12-16T18:24:21Z',
     summary: 'Public-domain C library for Wii and Wii U homebrew that reads, edits, and draws 3D Miis.',
     detail:
       'Gives Wii homebrew apps the same 3D Mii rendering as official Wii games, reading faces ' +
@@ -750,14 +799,14 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
     featured: true,
-    updated: '2026-12-03T03:42:15Z',
+    updated: '2026-12-22T00:04:21Z',
     summary: 'Text-mode GodMode9-style file manager for the Wii (collab with quatric).',
     detail:
       'Collaboration with quatric. Browse SD, USB, NAND, SEEPROM, disc drives, and console ' +
       'keys, export Miis, install WADs, and launch homebrew from one text-mode interface.',
     platforms: ['Wii'],
     lang: 'C',
-    version: 'v0.21.0',
+    version: 'v0.26.0',
     status: 'Collab',
     repo: 'quatric/GodModeWii',
     url: 'https://github.com/quatric/GodModeWii',
@@ -821,12 +870,12 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'forwarders',
     groupLabel: 'Wii Forwarders',
     featured: false,
-    updated: '2026-11-04T10:22:17Z',
+    updated: '2026-12-16T03:26:58Z',
     summary: 'Custom Wii Menu forwarder channel WAD for GodModeWii (GMWA).',
     detail: '',
     platforms: ['Wii'],
     lang: 'Python',
-    version: 'v1.0.0',
+    version: 'v1.1.0',
     status: '',
     repo: 'cmyksoda/godmodewii-forwarder-channel',
     url: 'https://github.com/cmyksoda/godmodewii-forwarder-channel',
@@ -948,14 +997,14 @@ export const PROJECTS: ProjectEntry[] = [
     group: 'other-homebrew',
     groupLabel: 'Other console homebrew',
     featured: false,
-    updated: '2026-12-03T03:10:23Z',
+    updated: '2026-12-22T00:01:15Z',
     summary: 'Native Cafe OS port of GodModeWii for the Wii U (collab with quatric).',
     detail:
       'Collaboration with quatric, bringing the GodMode9-style text-mode file manager natively ' +
       'to Cafe OS on the Wii U.',
     platforms: ['Wii U'],
     lang: 'C',
-    version: 'v0.8.0',
+    version: 'v0.10.0',
     status: 'Collab',
     repo: 'quatric/GodModeU',
     url: 'https://github.com/quatric/GodModeU',
@@ -985,6 +1034,55 @@ export const PROJECTS: ProjectEntry[] = [
     releaseUrl: 'https://github.com/cmyksoda/SMG-3DS/releases/latest/',
     img: '../projects/smg-3ds.png',
     imgMode: 'cutout',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'super-bombliss-dx',
+    title: 'Super Bombliss DX English Patch',
+    group: 'patches',
+    groupLabel: 'Patches & ports',
+    featured: false,
+    updated: '2026-12-21T16:58:38Z',
+    summary:
+      'English translation patch for Super Bombliss DX, the 1999 Game Boy Color update of ' +
+      'Tetris Blast.',
+    detail:
+      "Most of the game was already in English. The patch gives Fight mode's eight bosses their " +
+      'names from Tetris Blast.',
+    platforms: ['GBC'],
+    lang: 'Python',
+    version: 'v1.0',
+    status: '',
+    repo: 'cmyksoda/Super-Bombliss-DX-ENG-Patch',
+    url: 'https://github.com/cmyksoda/Super-Bombliss-DX-ENG-Patch',
+    releaseUrl: 'https://github.com/cmyksoda/Super-Bombliss-DX-ENG-Patch/releases/latest/',
+    img: '../projects/super-bombliss-dx.png',
+    imgMode: 'screen',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'pinball-tycoon',
+    title: 'Pinball Tycoon: No Confederate Flag',
+    group: 'patches',
+    groupLabel: 'Patches & ports',
+    featured: false,
+    updated: '2026-12-05T02:56:56Z',
+    summary:
+      'Patch for Pinball Tycoon that replaces its Confederate flag bumpers with plain red ones.',
+    detail:
+      'The flags were on the seven bumpers at the top of the Black Gold table. The rest of the ' +
+      'game is unchanged. There are patches for the USA and European versions.',
+    platforms: ['GBA'],
+    lang: 'Python',
+    version: 'v1.1',
+    status: '',
+    repo: 'cmyksoda/Pinball-Tycoon-No-Confederate-Flag',
+    url: 'https://github.com/cmyksoda/Pinball-Tycoon-No-Confederate-Flag',
+    releaseUrl: 'https://github.com/cmyksoda/Pinball-Tycoon-No-Confederate-Flag/releases/latest/',
+    img: '../projects/pinball-tycoon.png',
+    imgMode: 'screen',
     author: 'cmyksoda',
   },
 
@@ -1062,12 +1160,36 @@ export const PROJECTS: ProjectEntry[] = [
   },
 
   {
+    id: 'aivalues',
+    title: 'AIvalues',
+    group: 'misc',
+    groupLabel: 'Misc.',
+    featured: false,
+    updated: '2026-11-30T22:08:30Z',
+    summary: 'Quiz about AI discourse in the style of 8values, with a joke label for every score.',
+    detail:
+      'Thirty-six statements score you between Accelerate and P(doom), Localhost and Cloud, ' +
+      'Synth and Soul, and Sentient and Stochastic.',
+    platforms: ['Web'],
+    lang: 'HTML',
+    version: '',
+    status: '',
+    repo: 'cmyksoda/aivalues',
+    url: 'https://github.com/cmyksoda/aivalues',
+    releaseUrl: '',
+    extraLinks: [['Take the quiz', 'https://cmyksoda.github.io/aivalues/']],
+    emoji: '📎',
+    imgMode: 'emoji',
+    author: 'cmyksoda',
+  },
+
+  {
     id: 'skills-and-mods',
     title: 'skills-and-mods',
     group: 'misc',
     groupLabel: 'Misc.',
     featured: false,
-    updated: '2026-12-04T01:33:30Z',
+    updated: '2026-12-04T08:39:30Z',
     summary:
       'Public-domain agent skills for writing, design, and clean code, plus Claude Code mods.',
     detail:
