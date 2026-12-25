@@ -1031,6 +1031,18 @@ img {
   object-fit: contain;
 }
 
+.idx-thumb.mode-gb-screen {
+  width: 49px;
+  height: 44px;
+  border-radius: 6px;
+  padding: 0;
+  border-color: var(--line-strong);
+}
+
+.idx-thumb.mode-gb-screen img {
+  object-fit: cover;
+}
+
 .idx-thumb.mode-wide {
   width: 72px;
   height: 36px;
@@ -1354,6 +1366,19 @@ img {
 
 .insp-thumb.mode-screen img {
   object-fit: contain;
+}
+
+/* 160x144 inside the border, the Game Boy's own resolution */
+.insp-thumb.mode-gb-screen {
+  width: 162px;
+  height: 146px;
+  border-radius: 9px;
+  padding: 0;
+  border-color: var(--line-strong);
+}
+
+.insp-thumb.mode-gb-screen img {
+  object-fit: cover;
 }
 
 .insp-thumb.mode-wide {

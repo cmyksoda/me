@@ -8,6 +8,7 @@ export type GroupId =
   | 'forwarders'
   | 'other-homebrew'
   | 'patches'
+  | 'dx-patches'
   | 'misc';
 
 export type ImgMode =
@@ -20,6 +21,7 @@ export type ImgMode =
   | 'cutout'
   | 'channel'
   | 'screen'
+  | 'gb-screen'
   | 'wide'
   | 'wide-dark';
 
@@ -189,6 +191,7 @@ export const GROUPS: CategoryGroup[] = [
   { id: 'forwarders', label: 'Wii Forwarders' },
   { id: 'other-homebrew', label: 'Other console homebrew' },
   { id: 'patches', label: 'Patches & ports' },
+  { id: 'dx-patches', label: 'DX Patches' },
   { id: 'misc', label: 'Misc.' },
 ];
 
@@ -844,7 +847,7 @@ export const PROJECTS: ProjectEntry[] = [
     id: 'wii-forwarders',
     title: 'Wii-Forwarders',
     group: 'forwarders',
-    groupLabel: 'Wii Forwarders',
+    groupLabel: 'Collection',
     featured: false,
     updated: '2026-11-05T06:03:19Z',
     summary: 'Meta-repository collecting all of my custom Wii Menu forwarder channels.',
@@ -1038,33 +1041,6 @@ export const PROJECTS: ProjectEntry[] = [
   },
 
   {
-    id: 'dx-patches',
-    title: 'DX Patches',
-    group: 'patches',
-    groupLabel: 'Patches & ports',
-    featured: true,
-    updated: '2026-12-25T19:45:18Z',
-    summary:
-      'A handmade catalog of the best fan-made Game Boy colorization patches, one for every game.',
-    detail:
-      'My GitHub organization which seeks to catalog and preserve the best colorization patches ' +
-      'for all Nintendo-published Game Boy titles. Also the home of my own DX patches for Game ' +
-      "Boy Gallery, Game & Watch Gallery, Kirby's Block Ball, Kirby's Star Stacker, Mario's " +
-      'Picross, Picross 2, and Wave Race.',
-    platforms: ['GBC'],
-    lang: 'Python, Assembly',
-    version: '',
-    status: '',
-    repo: 'DX-Patches',
-    url: 'https://github.com/DX-Patches',
-    releaseUrl: '',
-    extraLinks: [['DX Patches Wiki', 'https://github.com/DX-Patches/catalog/wiki']],
-    img: '../projects/dx-patches.png',
-    imgMode: 'square',
-    author: 'cmyksoda',
-  },
-
-  {
     id: 'super-bombliss-dx',
     title: 'Super Bombliss DX English Patch',
     group: 'patches',
@@ -1183,6 +1159,206 @@ export const PROJECTS: ProjectEntry[] = [
     releaseUrl: '',
     img: '../projects/mother-1-2.png',
     imgMode: 'square',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-patches',
+    title: 'DX Patches',
+    group: 'dx-patches',
+    groupLabel: 'Collection',
+    featured: true,
+    updated: '2026-12-25T19:45:18Z',
+    summary:
+      'A handmade catalog of the best fan-made Game Boy colorization patches, one for every game.',
+    detail:
+      'My GitHub organization which seeks to catalog and preserve the best colorization patches ' +
+      'for all Nintendo-published Game Boy titles. Also the home of my own DX patches for Game ' +
+      "Boy Gallery, Game & Watch Gallery, Kirby's Block Ball, Kirby's Star Stacker, Mario's " +
+      'Picross, Picross 2, and Wave Race.',
+    platforms: ['GBC'],
+    lang: 'Python, Assembly',
+    version: '',
+    status: '',
+    repo: 'DX-Patches',
+    url: 'https://github.com/DX-Patches',
+    releaseUrl: '',
+    extraLinks: [['DX Patches Wiki', 'https://github.com/DX-Patches/catalog/wiki']],
+    img: '../projects/dx-patches.png',
+    imgMode: 'square',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-game-boy-gallery',
+    title: 'Game Boy Gallery DX',
+    group: 'dx-patches',
+    groupLabel: 'DX Patches',
+    featured: false,
+    updated: '2026-12-25T16:19:27Z',
+    summary:
+      "Colorization patch for Game Boy Gallery, Nintendo's 1995 collection of five Game & Watch " +
+      'games.',
+    detail:
+      'The colors are based on the printed overlays of the original Game & Watch handhelds. The ' +
+      'scenery is in full color, while the characters stay black and white, like the LCD ' +
+      'screens they came from.',
+    platforms: ['GBC'],
+    lang: 'Python, Assembly',
+    version: 'v1.0',
+    status: '',
+    repo: 'DX-Patches/game-boy-gallery-dx',
+    url: 'https://github.com/DX-Patches/game-boy-gallery-dx',
+    releaseUrl: 'https://github.com/DX-Patches/game-boy-gallery-dx/releases/latest/',
+    img: '../projects/dx-game-boy-gallery.png',
+    imgMode: 'gb-screen',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-game-and-watch-gallery',
+    title: 'Game & Watch Gallery DX',
+    group: 'dx-patches',
+    groupLabel: 'DX Patches',
+    featured: false,
+    updated: '2026-12-25T16:19:00Z',
+    summary:
+      "Colorization patch for Game & Watch Gallery, Nintendo's 1997 collection of four Game & " +
+      'Watch games.',
+    detail:
+      'The menus and Modern games are colored in the style of its Game Boy Color sequels, Game ' +
+      '& Watch Gallery 2 and 3. The Classic games keep the colors Nintendo made for the Super ' +
+      'Game Boy.',
+    platforms: ['GBC'],
+    lang: 'Python, Assembly',
+    version: 'v1.0',
+    status: '',
+    repo: 'DX-Patches/game-and-watch-gallery-dx',
+    url: 'https://github.com/DX-Patches/game-and-watch-gallery-dx',
+    releaseUrl: 'https://github.com/DX-Patches/game-and-watch-gallery-dx/releases/latest/',
+    img: '../projects/dx-game-and-watch-gallery.png',
+    imgMode: 'gb-screen',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-kirbys-block-ball',
+    title: "Kirby's Block Ball DX",
+    group: 'dx-patches',
+    groupLabel: 'DX Patches',
+    featured: false,
+    updated: '2026-12-25T16:19:43Z',
+    summary:
+      "Colorization patch for Kirby's Block Ball, HAL Laboratory's 1995 block breaking game.",
+    detail:
+      'The color design is my own, from the title and the map to all 11 stages, their boss ' +
+      'fights, the bonus games, and the ending.',
+    platforms: ['GBC'],
+    lang: 'Python, Assembly',
+    version: 'v1.0',
+    status: '',
+    repo: 'DX-Patches/kirbys-block-ball-dx',
+    url: 'https://github.com/DX-Patches/kirbys-block-ball-dx',
+    releaseUrl: 'https://github.com/DX-Patches/kirbys-block-ball-dx/releases/latest/',
+    img: '../projects/dx-kirbys-block-ball.png',
+    imgMode: 'gb-screen',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-kirbys-star-stacker',
+    title: "Kirby's Star Stacker DX",
+    group: 'dx-patches',
+    groupLabel: 'DX Patches',
+    featured: false,
+    updated: '2026-12-25T16:20:00Z',
+    summary: "Colorization patch for Kirby's Star Stacker, HAL Laboratory's 1997 puzzle game.",
+    detail:
+      'The gameplay colors are based on the Super Famicom version, Kirby no Kirakira Kids. The ' +
+      'title screen is based on the one you see on a Super Game Boy, with a few extra touches.',
+    platforms: ['GBC'],
+    lang: 'Python, Assembly',
+    version: 'v1.0',
+    status: '',
+    repo: 'DX-Patches/kirbys-star-stacker-dx',
+    url: 'https://github.com/DX-Patches/kirbys-star-stacker-dx',
+    releaseUrl: 'https://github.com/DX-Patches/kirbys-star-stacker-dx/releases/latest/',
+    img: '../projects/dx-kirbys-star-stacker.png',
+    imgMode: 'gb-screen',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-marios-picross',
+    title: "Mario's Picross DX",
+    group: 'dx-patches',
+    groupLabel: 'DX Patches',
+    featured: false,
+    updated: '2026-12-25T16:20:17Z',
+    summary:
+      "Colorization patch for Mario's Picross, the 1995 picture puzzle game starring Mario the " +
+      'archaeologist.',
+    detail:
+      "Mario's khaki outfit and white gloves come from Nintendo's official art. The rest of the " +
+      'color design is mostly my own.',
+    platforms: ['GBC'],
+    lang: 'Python, Assembly',
+    version: 'v1.0',
+    status: '',
+    repo: 'DX-Patches/marios-picross-dx',
+    url: 'https://github.com/DX-Patches/marios-picross-dx',
+    releaseUrl: 'https://github.com/DX-Patches/marios-picross-dx/releases/latest/',
+    img: '../projects/dx-marios-picross.png',
+    imgMode: 'gb-screen',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-picross-2',
+    title: 'Picross 2 DX (English)',
+    group: 'dx-patches',
+    groupLabel: 'DX Patches',
+    featured: false,
+    updated: '2026-12-25T16:20:35Z',
+    summary:
+      "Colorization patch for Picross 2, the 1996 sequel to Mario's Picross that was only " +
+      'released in Japan.',
+    detail:
+      "Mario wears the same outfit from the official art as in Mario's Picross DX, and the rest " +
+      "of the color design is mostly my own, from Wario's puzzles to the maps and rooms in " +
+      "between. The patch goes on top of Zed's English translation.",
+    platforms: ['GBC'],
+    lang: 'Python, Assembly',
+    version: 'v1.0',
+    status: '',
+    repo: 'DX-Patches/picross-2-dx',
+    url: 'https://github.com/DX-Patches/picross-2-dx',
+    releaseUrl: 'https://github.com/DX-Patches/picross-2-dx/releases/latest/',
+    img: '../projects/dx-picross-2.png',
+    imgMode: 'gb-screen',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-wave-race',
+    title: 'Wave Race DX',
+    group: 'dx-patches',
+    groupLabel: 'DX Patches',
+    featured: false,
+    updated: '2026-12-25T16:20:53Z',
+    summary: "Colorization patch for Wave Race, Nintendo's 1992 jet ski racing game.",
+    detail:
+      'The color design is my own, with bright blue seas on all 16 courses and a different ' +
+      'color for each of the four riders in a race.',
+    platforms: ['GBC'],
+    lang: 'Python, Assembly',
+    version: 'v1.0',
+    status: '',
+    repo: 'DX-Patches/wave-race-dx',
+    url: 'https://github.com/DX-Patches/wave-race-dx',
+    releaseUrl: 'https://github.com/DX-Patches/wave-race-dx/releases/latest/',
+    img: '../projects/dx-wave-race.png',
+    imgMode: 'gb-screen',
     author: 'cmyksoda',
   },
 

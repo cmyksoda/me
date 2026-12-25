@@ -36,6 +36,7 @@ function isWideMode(mode: ImgMode): boolean {
     mode === 'cutout' ||
     mode === 'channel' ||
     mode === 'screen' ||
+    mode === 'gb-screen' ||
     mode === 'wide' ||
     mode === 'wide-dark'
   );
