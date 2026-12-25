@@ -798,7 +798,7 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'GodModeWii',
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
-    featured: true,
+    featured: false,
     updated: '2026-12-22T00:04:21Z',
     summary: 'Text-mode GodMode9-style file manager for the Wii (collab with quatric).',
     detail:
@@ -1034,6 +1034,33 @@ export const PROJECTS: ProjectEntry[] = [
     releaseUrl: 'https://github.com/cmyksoda/SMG-3DS/releases/latest/',
     img: '../projects/smg-3ds.png',
     imgMode: 'cutout',
+    author: 'cmyksoda',
+  },
+
+  {
+    id: 'dx-patches',
+    title: 'DX Patches',
+    group: 'patches',
+    groupLabel: 'Patches & ports',
+    featured: true,
+    updated: '2026-12-25T19:45:18Z',
+    summary:
+      'A handmade catalog of the best fan-made Game Boy colorization patches, one for every game.',
+    detail:
+      'My GitHub organization which seeks to catalog and preserve the best colorization patches ' +
+      'for all Nintendo-published Game Boy titles. Also the home of my own DX patches for Game ' +
+      "Boy Gallery, Game & Watch Gallery, Kirby's Block Ball, Kirby's Star Stacker, Mario's " +
+      'Picross, Picross 2, and Wave Race.',
+    platforms: ['GBC'],
+    lang: 'Python',
+    version: '',
+    status: '',
+    repo: 'DX-Patches',
+    url: 'https://github.com/DX-Patches',
+    releaseUrl: '',
+    extraLinks: [['DX Patches Wiki', 'https://github.com/DX-Patches/catalog/wiki']],
+    img: '../projects/dx-patches.png',
+    imgMode: 'square',
     author: 'cmyksoda',
   },
 
