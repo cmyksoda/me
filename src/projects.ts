@@ -198,13 +198,13 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'Delvetown Mobile',
     group: 'apps',
     groupLabel: 'Apps & tools',
-    featured: false,
+    featured: true,
     updated: '2026-12-09T00:46:08Z',
     summary: "Unofficial Android and iPhone app for Delvetown, forked from Bluesky's social-app.",
     detail:
-      "Has delve.town's bat logo and sage colors in light and dark mode, opens groups in the app, " +
-      'and lists your agents with their latest posts. The iPhone version is an unsigned IPA for ' +
-      'sideloading. Not affiliated with Grove Research or Bluesky Social PBC.',
+      'An unofficial attempt to bring Delvetown to mobile devices as a native app, with as many ' +
+      "features included as possible. Notifications currently don't work, as the app isn't " +
+      'affiliated with the site. The iPhone version is an unsigned IPA for sideloading.',
     platforms: ['Android', 'iOS'],
     lang: 'TypeScript',
     version: 'v0.2.0',
@@ -279,7 +279,7 @@ export const PROJECTS: ProjectEntry[] = [
       'the way they normally do. Includes a live credits counter and a collection of themes, ' +
       'including a Windows 95 inspired one.',
     platforms: ['Linux', 'macOS', 'Windows', 'Android'],
-    lang: 'Python',
+    lang: 'Python, JavaScript',
     version: 'v1.1.0',
     status: '',
     repo: 'cmyksoda/Viola',
@@ -304,7 +304,7 @@ export const PROJECTS: ProjectEntry[] = [
       'agent you already use (Claude Code, Codex, Antigravity, Grok, or OpenCode) reads the ' +
       'transcripts to notice recurring patterns and help with lucid dreaming.',
     platforms: ['Android'],
-    lang: 'Kotlin',
+    lang: 'Kotlin, Python',
     version: 'v0.4.1',
     status: '',
     repo: 'cmyksoda/Nightlight',
@@ -635,7 +635,7 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'ASCII Odyssey',
     group: 'wii-homebrew',
     groupLabel: 'Wii homebrew',
-    featured: true,
+    featured: false,
     updated: '2026-11-12T00:29:01Z',
     summary: 'Generative tracker music and ASCII light shows on the Nintendo Wii.',
     detail:
@@ -736,7 +736,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Pick any installed homebrew app to build a WAD channel that looks identical to an ' +
       'unused Wii Menu slot until hovered, complete with gentle white noise banner audio.',
     platforms: ['Wii'],
-    lang: 'C / Python',
+    lang: 'Python, C',
     version: 'v1.0.1',
     status: '',
     repo: 'cmyksoda/empty-slot-creator',
@@ -782,7 +782,7 @@ export const PROJECTS: ProjectEntry[] = [
     summary: 'Work-in-progress Haiku-based operating system distribution for the Nintendo Wii.',
     detail: '',
     platforms: ['Wii'],
-    lang: 'C++',
+    lang: 'C++, C',
     version: '',
     status: 'WIP',
     repo: 'cmyksoda/Tanka',
@@ -852,7 +852,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Central index for every custom animated Wii Menu forwarder channel WAD. You can also ' +
       'browse and preview every channel banner interactively in the Wii Menu room.',
     platforms: ['Wii'],
-    lang: 'WAD / Python',
+    lang: 'Python',
     version: '',
     status: '',
     repo: 'cmyksoda/Wii-Forwarders',
@@ -916,7 +916,7 @@ export const PROJECTS: ProjectEntry[] = [
     summary: 'Custom Wii Menu forwarder channel WAD for mGBA GX (GBGX).',
     detail: '',
     platforms: ['Wii'],
-    lang: 'WAD',
+    lang: '',
     version: 'v3.0.0',
     status: '',
     repo: 'cmyksoda/mgba-gx-forwarder-channel',
@@ -1052,7 +1052,7 @@ export const PROJECTS: ProjectEntry[] = [
       "Boy Gallery, Game & Watch Gallery, Kirby's Block Ball, Kirby's Star Stacker, Mario's " +
       'Picross, Picross 2, and Wave Race.',
     platforms: ['GBC'],
-    lang: 'Python',
+    lang: 'Python, Assembly',
     version: '',
     status: '',
     repo: 'DX-Patches',
@@ -1175,7 +1175,7 @@ export const PROJECTS: ProjectEntry[] = [
       "and restore MOTHER 2's sound, with stereo mixing, a higher sample rate, and the SNES " +
       'instruments the GBA cut.',
     platforms: ['GBA'],
-    lang: 'C',
+    lang: 'C, Assembly',
     version: '',
     status: 'WIP',
     repo: 'cmyksoda/Mother-1-2-Ultimate-Patch',
@@ -1198,7 +1198,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Thirty-six statements score you between Accelerate and P(doom), Localhost and Cloud, ' +
       'Synth and Soul, and Sentient and Stochastic.',
     platforms: ['Web'],
-    lang: 'HTML',
+    lang: 'HTML, JavaScript',
     version: '',
     status: '',
     repo: 'cmyksoda/aivalues',
@@ -1224,7 +1224,7 @@ export const PROJECTS: ProjectEntry[] = [
       'preparation alongside two Claude Code mods built for long sessions. Released into the ' +
       'public domain (CC0).',
     platforms: ['CLI'],
-    lang: 'Python',
+    lang: 'Python, TypeScript',
     version: '',
     status: '',
     repo: 'cmyksoda/skills-and-mods',
