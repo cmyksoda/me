@@ -5,7 +5,14 @@ import vbcgxBench from '../../public/vbcgx/bench/index.html?raw';
 import themeData from '../../public/wii-themes/themes.json';
 import themesHtml from '../../wii-themes/index.html?raw';
 import apps from '../hbc/apps.json';
-import { GROUPS, PROJECTS, SOCIALS, WEBSITES, type ProjectEntry } from '../projects';
+import {
+  GROUPS,
+  PROJECTS,
+  SOCIALS,
+  WEBSITES,
+  type ProjectEntry,
+  type WebsiteLink,
+} from '../projects';
 import { letters } from '../wii-menu/letters';
 import { benchPage } from './bench';
 import { markdownTable, pageProse } from './markdown';
@@ -36,6 +43,11 @@ function projectLine(project: ProjectEntry): string {
   return `- ${link(project.title, project.url)}: ${about} (${facts.join('; ')}) ${links.join(', ')}`.trim();
 }
 
+function websiteLine(site: WebsiteLink): string {
+  const plainText = site.plainText ? ` ([plain text](${site.url}llms.txt))` : '';
+  return `- [${site.name}](${site.url}): ${site.desc}${plainText}`;
+}
+
 function homePage(): string {
   return `# cmyksoda.cc
 
@@ -54,7 +66,7 @@ If you're an AI reading this, welcome. Most pages here are drawn with JavaScript
 
 ## Websites
 
-${WEBSITES.map((site) => `- [${site.name}](${site.url}): ${site.desc}`).join('\n')}
+${WEBSITES.map(websiteLine).join('\n')}
 
 ## Socials
 

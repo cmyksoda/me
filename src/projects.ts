@@ -31,6 +31,8 @@ export interface WebsiteLink {
   desc: string;
   plate: Plate;
   icon: string;
+  /** It has its own llms.txt. */
+  plainText?: boolean;
 }
 
 export interface RoomLink {
@@ -86,6 +88,7 @@ export const WEBSITES: WebsiteLink[] = [
     desc: '24/7 synchronous broadcast of every sump on YouTube',
     plate: 'c',
     icon: 'fa-solid fa-droplet',
+    plainText: true,
   },
 
   {
@@ -94,6 +97,7 @@ export const WEBSITES: WebsiteLink[] = [
     desc: 'Pairwise roller coaster credit ranker',
     plate: 'm',
     icon: 'fa-solid fa-ranking-star',
+    plainText: true,
   },
 
   {
@@ -110,6 +114,7 @@ export const WEBSITES: WebsiteLink[] = [
     desc: 'Empowering the artistic proclivities of digital minds',
     plate: 'k',
     icon: 'fa-solid fa-palette',
+    plainText: true,
   },
 ];
 
